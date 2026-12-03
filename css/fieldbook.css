@@ -81,10 +81,12 @@ html body :is(.hero-cta, .submit-button) {
   color: var(--selection-ink) !important;
 }
 
-html body :is(.hero-cta, .submit-button):is(:hover, :focus-visible) { background: var(--selection-hover); }
+html body :is(.hero-cta, .submit-button):is(:hover, :focus-visible) { background: var(--selection-hover); color: var(--selection-ink) !important; }
 html body :is(.hero-cta, .submit-button):focus-visible { outline-color: var(--leaf-bright); }
-html body :is(.hero-cta, .submit-button) > span:first-child { color: inherit !important; }
-html body :is(.hero-cta, .submit-button) .motion-arrow { width: 22px; height: 22px; background: none; box-shadow: none; color: inherit; }
+html body :is(.hero-cta, .submit-button) > span:first-child,
+html body :is(.hero-cta, .submit-button):is(:hover, :focus-visible) > span:first-child { color: var(--selection-ink) !important; }
+html body :is(.hero-cta, .submit-button) .motion-arrow,
+html body :is(.hero-cta, .submit-button):is(:hover, :focus-visible) .motion-arrow { width: 22px; height: 22px; background: none; box-shadow: none; color: inherit; }
 
 html body .section-nav {
   width: min(calc(100% - 32px), 1240px);

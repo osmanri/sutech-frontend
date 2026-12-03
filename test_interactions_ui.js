@@ -22,6 +22,9 @@ async page => {
   const cta = page.locator('.hero-cta');
   await cta.focus();
   await page.waitForFunction(initial => getComputedStyle(document.querySelector('.hero-cta .motion-arrow svg:last-child')).transform !== initial, arrowStart);
+  await cta.hover();
+  const labelColor = await cta.locator('span').first().evaluate(element => getComputedStyle(element).color);
+  if (labelColor !== 'rgb(0, 56, 31)') throw new Error(`Primary label lost its original contrast on hover: ${labelColor}`);
   await cta.evaluate(element => element.addEventListener('click', event => event.preventDefault(), { once: true }));
   const ctaSize = await cta.boundingBox();
   await cta.click();

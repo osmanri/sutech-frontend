@@ -14,13 +14,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css?v=1" />
+  <link rel="stylesheet" href="css/palette.css?v=1" />
+  <link rel="stylesheet" href="css/site.css?v=2" />
   <style>.tiles{list-style:none;margin:12px 0 0;padding:0}.tile span{display:block}</style>
   <script defer src="js/site.js?v=1"></script>
   <script defer src="js/about.js?v=1"></script>
 </head>
 <body>
-  <header class="site-top glass">
+  <header class="site-top">
     <a class="site-brand" href="about.html"><img src="img/sutech-leaf-logo-transparent.png?v=5.10.35" alt="" width="28" height="28" />Su-Tech<span>.</span></a>
     <nav class="site-nav" aria-label="Pages"><a href="about.html" data-nav="about" aria-current="page">Project</a><a href="demo.html" data-nav="demo">Try it</a><a href="results.html" data-nav="results">Results</a><a href="https://t.me/Su_Tech_bot?start=demo_en" data-nav="bot">Open the bot</a></nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="kz">ҚАЗ</button></div>
@@ -37,53 +38,53 @@
       </div>
     </section>
 
-    <section class="block glass" aria-labelledby="h-problem">
+    <section class="block panel" aria-labelledby="h-problem">
       <h2 id="h-problem" data-c="problemT"></h2>
       <ul class="grid tiles" id="problem"></ul>
       <p class="muted" style="margin-top:14px" data-c="problemNote"></p>
     </section>
 
-    <section class="block glass" aria-labelledby="h-how">
+    <section class="block panel" aria-labelledby="h-how">
       <h2 id="h-how" data-c="howT"></h2>
       <ol class="steps" id="how"></ol>
     </section>
 
-    <section class="block glass" aria-labelledby="h-res">
+    <section class="block panel" aria-labelledby="h-res">
       <h2 id="h-res" data-c="resT"></h2>
       <ul class="grid tiles" id="res"></ul>
       <p class="muted small" style="margin-top:14px" data-c="resNote"></p>
       <a class="btn" href="results.html" data-keep-lang data-c="resBtn">Full results</a>
     </section>
 
-    <section class="block glass notice" aria-labelledby="h-weak">
+    <section class="block panel notice" aria-labelledby="h-weak">
       <h2 id="h-weak" data-c="weakT"></h2>
       <p data-c="weak"></p>
     </section>
 
-    <section class="block glass" aria-labelledby="h-wrong">
+    <section class="block panel" aria-labelledby="h-wrong">
       <h2 id="h-wrong" data-c="wrongT"></h2>
       <p data-c="wrong"></p>
       <ul id="wrongList"></ul>
       <a class="btn ghost" href="https://github.com/osmanri/sutech-core/blob/main/research/results/misspecified.md">misspecified.md</a>
     </section>
 
-    <section class="block glass" aria-labelledby="h-val">
+    <section class="block panel" aria-labelledby="h-val">
       <h2 id="h-val" data-c="valT"></h2>
       <ul class="check" id="val"></ul>
     </section>
 
-    <section class="block glass" aria-labelledby="h-lim">
+    <section class="block panel" aria-labelledby="h-lim">
       <h2 id="h-lim" data-c="limT"></h2>
       <ul id="lim"></ul>
     </section>
 
-    <section class="block glass" aria-labelledby="h-data">
+    <section class="block panel" aria-labelledby="h-data">
       <h2 id="h-data" data-c="dataT"></h2>
       <ul id="data"></ul>
       <p class="small"><code data-c="repro"></code></p>
     </section>
 
-    <section class="block glass" aria-labelledby="h-team">
+    <section class="block panel" aria-labelledby="h-team">
       <h2 id="h-team" data-c="teamT"></h2>
       <p data-c="team"></p>
     </section>

@@ -118,9 +118,9 @@ const I18N = {
     pageTitle:      'Su-Tech — Smart Irrigation',
     pageDesc:       'Интеллектуальная система управления орошением на базе модели FAO-56 Penman-Monteith',
     headerSubtitle: 'Smart Irrigation',
-    heroTitleTop: 'Точный полив.',
-    heroTitleAccent: 'Живое поле.',
-    heroDescription: 'Погода и данные поля подскажут, когда и сколько поливать.',
+    heroTitleTop: 'Полив по',
+    heroTitleAccent: 'данным поля',
+    heroDescription: 'Укажите участок и культуру, чтобы рассчитать полив с учётом погоды.',
     heroCta: 'Настроить поле',
 
     block1Title:        'Карта вашего поля',
@@ -235,9 +235,9 @@ const I18N = {
     pageTitle:      'Su-Tech — Smart Irrigation',
     pageDesc:       'FAO-56 Penman-Monteith моделі негізінде суаруды басқарудың зияткерлік жүйесі',
     headerSubtitle: 'Smart Irrigation',
-    heroTitleTop: 'Дәл суару.',
-    heroTitleAccent: 'Өнімді алқап.',
-    heroDescription: 'Ауа райы мен алқап деректері қашан және қанша суару керегін көрсетеді.',
+    heroTitleTop: 'Алқап деректерімен',
+    heroTitleAccent: 'суаруды есептеу',
+    heroDescription: 'Ауа райын ескеріп суаруды есептеу үшін алқап пен дақылды таңдаңыз.',
     heroCta: 'Алқапты баптау',
 
     block1Title:        'Алқап картасы',
@@ -357,12 +357,12 @@ const UI_COPY = {
     pageIntro: 'Очертите поле. Выберите культуру. Узнайте, сколько воды нужно сегодня.',
     methodNote: 'Расчет на основе погоды и потребности культуры', mapEyebrow: '01 / ГРАНИЦЫ УЧАСТКА',
     satellite: 'Спутник', streets: 'Схема', mapDrawLabel: 'Нажмите, чтобы добавить угол поля',
-    selectRegion: '📍 Выбрать регион...', selectRegionPrompt: '📍 Выберите город / регион...', btnUndoPoint: '↩️ Отменить точку',
+    selectRegion: 'Выбрать регион', selectRegionPrompt: 'Город или регион', btnUndoPoint: 'Убрать точку',
     btnResetContour: '🔄 Сбросить', btnClearLocation: 'Убрать маркер',
     mapErrorTitle: 'Не удалось загрузить карту', mapErrorBody: 'Проверьте соединение и повторите загрузку. Площадь можно ввести вручную.',
     retryMap: 'Повторить загрузку', noteTitle: 'Точность начинается с границ',
     noteBody: 'Отмечайте углы по порядку. Минимум три точки — и площадь автоматически появится в расчете. Спутниковая подложка поможет найти границы.',
-    summaryEyebrow: 'ГОТОВЫ К СЛЕДУЮЩЕМУ ШАГУ?', footerNote: 'Вода с заботой о будущем.',
+    aboutLink: 'О проекте',
   },
   kz: {
     navMap: 'Алқап картасы', navSettings: 'Параметрлер', navCalculation: 'Есептеу',
@@ -371,12 +371,12 @@ const UI_COPY = {
     pageIntro: 'Алқапты белгілеңіз. Дақылды таңдаңыз. Бүгін қанша су қажет екенін біліңіз.',
     methodNote: 'Ауа райы мен дақыл қажеттілігіне негізделген есеп', mapEyebrow: '01 / АЛҚАП ШЕКАРАСЫ',
     satellite: 'Жерсерік', streets: 'Сызба', mapDrawLabel: 'Алқап бұрышын қосу үшін басыңыз',
-    selectRegion: '📍 Аймақты таңдау...', selectRegionPrompt: '📍 Өңірді / қаланы таңдаңыз...', btnUndoPoint: '↩️ Нүктені жою',
+    selectRegion: 'Өңірді таңдау', selectRegionPrompt: 'Қала немесе өңір', btnUndoPoint: 'Нүктені жою',
     btnResetContour: '🔄 Қайтару', btnClearLocation: 'Белгіні жою',
     mapErrorTitle: 'Картаны жүктеу мүмкін болмады', mapErrorBody: 'Байланысты тексеріп, қайта жүктеңіз. Ауданды қолмен енгізуге болады.',
     retryMap: 'Қайта жүктеу', noteTitle: 'Дәлдік шекарадан басталады',
     noteBody: 'Бұрыштарды ретімен белгілеңіз. Кемінде үш нүкте — аудан есепке автоматты енгізіледі. Спутниктік карта шекараны табуға көмектеседі.',
-    summaryEyebrow: 'КЕЛЕСІ ҚАДАМҒА ДАЙЫНСЫЗ БА?', footerNote: 'Болашаққа қамқорлықпен суару.',
+    aboutLink: 'Жоба туралы',
   },
 };
 Object.assign(I18N.ru, {
@@ -417,9 +417,9 @@ I18N.en = {
   pageTitle: 'Su-Tech — Smart Irrigation',
   pageDesc: 'FAO-56 smart irrigation planning with live weather and field inputs',
   headerSubtitle: 'Smart Irrigation',
-  heroTitleTop: 'Precise irrigation.',
-  heroTitleAccent: 'Healthier crops.',
-  heroDescription: 'Weather and field data show when and how much to irrigate.',
+  heroTitleTop: 'Irrigation for',
+  heroTitleAccent: 'your field',
+  heroDescription: 'Choose a field and crop to calculate irrigation using local weather.',
   heroCta: 'Set up the field',
   block1Title: 'Your field on the map', block1Desc: 'Find the plot and mark its boundaries.',
   block1StatusWait: 'Select a field', block1StatusReady: 'Field selected',
@@ -488,13 +488,7 @@ UI_COPY.en = {
   mapErrorTitle:'Could not load the map', mapErrorBody:'Check the connection and retry. You can enter the area manually.',
   retryMap:'Retry', noteTitle:'Accuracy starts with the boundary',
   noteBody:'Mark the corners in order. With at least three points, the area appears in your calculation. Satellite imagery helps you find the boundary.',
-  summaryEyebrow:'READY FOR THE NEXT STEP?', footerNote:'Saving water for the future.',
-};
-
-const TICKER_COPY = {
-  ru: ['Расчёт водного баланса корней FAO-56', 'Точный метеопрогноз Open-Meteo', 'Рекомендации с объяснением расчёта', 'Защита растений от водного стресса'],
-  kz: ['FAO-56 бойынша су балансын дәл есептеу', 'Open-Meteo ауа райы болжамы', 'Есептеу түсіндірмесі бар ұсыныстар', 'Өсімдікті кебуден қорғау'],
-  en: ['FAO-56 Root Zone Water Balance', 'Live Open-Meteo Weather', 'Recommendations with calculation details', 'Crop Stress Prevention'],
+  aboutLink:'About Su-Tech',
 };
 
 // ─── 6. Языковое управление ───────────────────────────────────────────────
@@ -566,10 +560,8 @@ function applyLanguage(lang, animateIndicator = false) {
   document.querySelectorAll('[data-copy-aria]').forEach(el => {
     el.setAttribute('aria-label', UI_COPY[lang]?.[el.dataset.copyAria] || '');
   });
-  const ticker = TICKER_COPY[lang] || TICKER_COPY.ru;
-  document.querySelectorAll('[data-ticker-index]').forEach(el => {
-    el.textContent = ticker[Number(el.dataset.tickerIndex)] || '';
-  });
+  const aboutLink = document.getElementById('aboutLink');
+  if (aboutLink) aboutLink.href = `about.html?lang=${lang}`;
 
   document.getElementById('htmlRoot').setAttribute('lang', lang);
   document.title = t.pageTitle;
@@ -1887,7 +1879,7 @@ function addKeyboardCardSupport() {
 }
 
 // ─── 16. Lightweight motion system ─────────────────────────────────────
-// Keep the original visual design; animate only deliberate selection and help.
+// Animate help disclosures after a user opens them.
 function initMotion() {
   // The field stays visible. Only user-opened help receives a short reveal.
   const preference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -1915,37 +1907,6 @@ function initMotion() {
       selectionAnimations.forEach(animation => animation.cancel());
     }
   });
-  const visibility = () => document.body.classList.toggle('motion-paused', document.hidden);
-  document.addEventListener('visibilitychange', visibility);
-  visibility();
-  const strip = document.querySelector('.signal-strip');
-  if (strip && window.IntersectionObserver) {
-    new IntersectionObserver(entries => entries.forEach(entry => {
-      entry.target.classList.toggle('motion-offscreen', !entry.isIntersecting);
-    })).observe(strip);
-  }
-}
-
-function initScrollProgress() {
-  const bar = document.getElementById('scrollProgressBar');
-  if (!bar) return;
-
-  let scheduled = false;
-  const update = () => {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    bar.style.transform = `scaleX(${progress})`;
-    scheduled = false;
-  };
-  const schedule = () => {
-    if (scheduled) return;
-    scheduled = true;
-    window.requestAnimationFrame(update);
-  };
-
-  update();
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule, { passive: true });
 }
 
 // The small section menu borrows the reference site's animated underline.
@@ -1954,11 +1915,15 @@ function initSectionNav() {
   const links = [...document.querySelectorAll('.section-nav a')];
   if (!links.length) return;
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const parallel = window.matchMedia('(min-width: 900px)');
   let scheduled = false;
   const update = () => {
     let active = 0;
     sections.forEach((section, index) => {
-      if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.42) active = index;
+      if (!section || section.getBoundingClientRect().top > window.innerHeight * 0.42) return;
+      // On a wide screen the map and crop settings start in parallel.
+      if (index === 1 && parallel.matches && window.location.hash !== links[1].hash) return;
+      active = index;
     });
     links.forEach((link, index) => {
       if (index === active) link.setAttribute('aria-current', 'location');
@@ -1974,6 +1939,7 @@ function initSectionNav() {
   update();
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
+  window.addEventListener('hashchange', schedule);
 }
 
 // ─── 17. DOMContentLoaded — Инициализация ────────────────────────────────
@@ -1998,7 +1964,6 @@ document.addEventListener('DOMContentLoaded', () => {
   selectIrrigation(state.irrigation_type);
   setAreaUnit(state.area_unit);
   initMotion();
-  initScrollProgress();
   initSectionNav();
   window.SuRecovery?.init(state.lang);
 

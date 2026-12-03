@@ -52,7 +52,7 @@
     document.title = t.title;
     $('eyebrow').textContent = t.eyebrow; $('h1').textContent = t.h1; $('lead').textContent = t.lead;
     $('sections').replaceChildren(...t.sections.map(([h, items]) => {
-      const sec = el('section'); sec.className = 'block glass';
+      const sec = el('section'); sec.className = 'block panel';
       const ul = el('ul'); items.forEach(x => ul.append(el('li', x)));
       sec.append(el('h2', h), ul); return sec;
     }));

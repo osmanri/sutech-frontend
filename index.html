@@ -13,9 +13,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="css/app.css?v=7.1.0" />
-  <link rel="stylesheet" href="css/theme.css?v=7.1.0" />
-  <link rel="stylesheet" href="css/glass.css?v=7.1.0" />
-  <link rel="stylesheet" href="css/motion.css?v=7.1.0" />
+  <link rel="stylesheet" href="css/theme.css?v=8.0.0" />
+  <link rel="stylesheet" href="css/palette.css?v=1" />
+  <link rel="stylesheet" href="css/fieldbook.css?v=1" />
+  <link rel="stylesheet" href="css/motion.css?v=8.0.0" />
   <script defer src="vendor/leaflet/leaflet.js"></script>
   <script async src="https://telegram.org/js/telegram-web-app.js" onload="window.dispatchEvent(new Event('telegram-ready'))"></script>
   <script defer src="js/serverless-location.js?v=5.10.61"></script>
@@ -24,31 +25,22 @@
   <script defer src="js/crops-catalog.js?v=1"></script>
   <script defer src="js/balance.js?v=7.1.0"></script>
   <script defer src="js/calculation-recovery.js?v=5.10.60"></script>
-  <script defer src="js/app.js?v=7.1.0"></script>
+  <script defer src="js/app.js?v=8.0.0"></script>
 </head>
 <body>
-  <div class="signal-strip" aria-hidden="true">
-    <div class="signal-track">
-      <div class="signal-loop"><span data-ticker-index="0">Расчёт водного баланса корней FAO-56</span><i>•</i><span data-ticker-index="1">Точный метеопрогноз Open-Meteo</span><i>•</i><span data-ticker-index="2">Рекомендации с объяснением расчёта</span><i>•</i><span data-ticker-index="3">Защита растений от водного стресса</span><i>•</i></div>
-      <div class="signal-loop"><span data-ticker-index="0">Расчёт водного баланса корней FAO-56</span><i>•</i><span data-ticker-index="1">Точный метеопрогноз Open-Meteo</span><i>•</i><span data-ticker-index="2">Рекомендации с объяснением расчёта</span><i>•</i><span data-ticker-index="3">Защита растений от водного стресса</span><i>•</i></div>
-    </div>
-  </div>
   <header class="app-header">
     <a class="brand" href="#block1" aria-label="Su-Tech">
       <span class="brand-logo"><img src="img/sutech-leaf-logo-transparent.png?v=5.10.35" alt="Su-Tech" /></span>
       <span><strong>Su-Tech<span class="brand-dot">.</span></strong><small id="headerSubtitle">Smart Irrigation</small></span>
     </a>
-    <nav class="header-nav" aria-label="Навигация" data-copy-aria="navAria"><a href="#block1" data-copy="navMap">Карта поля</a><a href="#block2" data-copy="navSettings">Параметры</a><a href="#summaryCard" data-copy="navCalculation">Расчет</a></nav>
     <div class="header-actions">
       <div class="language-switch" role="group" aria-label="Выбор языка" data-copy-aria="languageAria"><span class="language-switch__indicator" aria-hidden="true"></span><button type="button" id="langBtnRu" onclick="setLanguage('ru')">RU</button><button type="button" id="langBtnKz" onclick="setLanguage('kz')">ҚАЗ</button><button type="button" id="langBtnEn" onclick="setLanguage('en')">EN</button></div>
     </div>
   </header>
-  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
   <section class="eco-hero" aria-labelledby="heroTitle">
-    <div class="hero-ambient hero-ambient-one" aria-hidden="true"></div><div class="hero-ambient hero-ambient-two" aria-hidden="true"></div>
     <div class="hero-copy">
-      <h1 id="heroTitle"><span data-copy="heroTitleTop">Точный полив.</span> <em data-copy="heroTitleAccent">Живое поле.</em></h1>
-      <p class="hero-description" data-copy="heroDescription">Погода и данные поля подскажут, когда и сколько поливать.</p>
+      <h1 id="heroTitle"><span data-copy="heroTitleTop">Полив по</span> <em data-copy="heroTitleAccent">данным поля</em></h1>
+      <p class="hero-description" data-copy="heroDescription">Укажите участок и культуру, чтобы рассчитать полив с учётом погоды.</p>
       <div class="hero-actions">
         <a class="hero-cta" href="#block1"><span data-copy="heroCta">Настроить поле</span><span class="motion-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a>
       </div>
@@ -64,7 +56,7 @@
             <div class="basemap-switch segmented-toggle"><span class="segmented-toggle__indicator" aria-hidden="true"></span><button id="btnSatellite" aria-pressed="true" onclick="setMapBasemap('satellite')" data-copy="satellite">Спутник</button><button id="btnStreets" aria-pressed="false" onclick="setMapBasemap('streets')" data-copy="streets">Схема</button></div>
             <div class="map-location-actions">
               <select id="regionSelect" class="region-select" onchange="selectRegion(this.value)" aria-label="Быстрый выбор региона" aria-describedby="locationPrompt">
-                <option value="" selected data-copy="selectRegionPrompt">Выберите город или регион…</option>
+                <option value="" selected data-copy="selectRegionPrompt">Город или регион</option>
                 <option value="atyrau">Атырау</option>
                 <option value="kyzylorda">Кызылорда (Сырдария)</option>
                 <option value="turkestan">Туркестан</option>
@@ -612,11 +604,11 @@
         <strong id="recoveryTitle"></strong><p id="recoveryBody"></p>
         <div class="calculation-recovery__actions"><button type="button" id="recoveryAction"></button><button type="button" id="recoveryDismiss"></button></div>
       </div>
-      <div class="summary-heading"><div><p class="eyebrow" data-copy="summaryEyebrow">ГОТОВЫ К СЛЕДУЮЩЕМУ ШАГУ?</p><h2 id="summaryTitle">Ваш расчет полива</h2></div><span id="summaryStatusBadge"></span></div>
+      <div class="summary-heading"><h2 id="summaryTitle">Ваш расчет полива</h2><span id="summaryStatusBadge"></span></div>
       <dl class="summary-grid"><div><dt id="sumLabelCoords"></dt><dd id="sumValCoords">—</dd></div><div><dt id="sumLabelCrop"></dt><dd id="sumValCrop">—</dd></div><div><dt id="sumLabelArea"></dt><dd id="sumValArea">—</dd></div><div><dt id="sumLabelIrrig"></dt><dd id="sumValIrrig">—</dd></div><div><dt id="sumLabelFieldType"></dt><dd id="sumValFieldType">—</dd></div><div><dt id="sumLabelSaline"></dt><dd id="sumValSaline">—</dd></div></dl>
       <div class="summary-footer"><p id="submitHint"></p><button id="btnSubmitAll" class="submit-button" onclick="submitFinalCalculation()"><span id="btnSubmitText">Рассчитать полив</span><span class="motion-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button></div>
     </section>
-    <footer class="page-footer"><span>Su-Tech · Smart Irrigation</span><span data-copy="footerNote">Вода с заботой о будущем.</span></footer>
+    <footer class="page-footer"><span>Su-Tech</span><a id="aboutLink" href="about.html?lang=ru" data-copy="aboutLink">О проекте</a></footer>
   </main>
   <div id="appToast" class="toast" role="status" aria-live="polite" style="display:none"></div>
 </body>

@@ -11,8 +11,8 @@
 | `index.html` | Страница и тексты |
 | `js/app.js` | Форма, карта поля (Leaflet), переключение языка |
 | `js/theme.js`, `css/theme.css` | Автоматическая тема устройства/Telegram |
-| `css/app.css`, `css/glass.css` | Прежнее оформление Mini App в цветах логотипа |
-| `css/motion.css` | Отдельный слой анимаций без изменений дизайна |
+| `css/app.css`, `css/fieldbook.css` | Разметка и оформление рабочего экрана с картой |
+| `css/palette.css`, `css/motion.css` | Палитра светлой и тёмной темы, анимации с поддержкой `prefers-reduced-motion` |
 | `js/field-guidance.js` | Подсказки по незаполненным полям |
 | `js/calculation-recovery.js` | Восстановление ввода после сбоя погоды |
 | `js/serverless-*.js` | Передача данных боту |
@@ -20,7 +20,7 @@
 | `about.html`, `js/about.js` | Страница проекта для жюри и гостей (EN по умолчанию, RU / KZ): проблема, метод, результат, проверка расчётов, ограничения, открытые данные |
 | `demo.html`, `js/demo.js` | Демо в браузере без Telegram: тот же расчёт, что в боте, с каждым шагом формулы |
 | `js/sutech-engine.js` | **Точная копия** движка бота `sutech-core/serverless/tgcloud/lib/balance.js`. Не править вручную: копировать из бота; тест `serverless/test/web-engine.test.js` в sutech-core падает, если файлы разошлись |
-| `js/site.js`, `css/site.css` | Общие навигация, выбор языка и стиль страниц about / demo / results |
+| `js/site.js`, `css/site.css` | Общая навигация, выбор языка и стиль страниц about / demo / results / privacy |
 | `api/weather.js` | Прокси погоды Open-Meteo с кэшем (принимает только координаты) |
 | `vendor/leaflet` | Карта (BSD-2, локальная копия) |
 

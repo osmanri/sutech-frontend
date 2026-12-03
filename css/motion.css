@@ -24,11 +24,7 @@ html body :is(button,.hero-cta,.crop-card,.irrig-card)::after {
 html body :is(.map-panel,.settings-column section,.summary-card) { animation:none!important; }
 html body .settings-column details[open]>:not(summary) { animation:none!important; }
 html body .summary-card::before,html body .map-stage::after { animation:none!important; opacity:0; }
-html body .motion-arrow svg { transition:transform 160ms cubic-bezier(.22,1,.36,1)!important; }
 html body .motion-arrow svg:last-child { display:none; }
-@media(hover:hover) {
-  html body :is(.hero-cta,.submit-button):hover .motion-arrow svg:first-child { transform:translateX(2px)!important; }
-}
 html body :is(.hero-cta,.submit-button,.gps-button,.crop-card,.irrig-card,.chip-btn):not(:disabled):active { opacity:.85; }
 @media(prefers-reduced-motion:no-preference) {
   .eco-hero h1 > *, .eco-hero .hero-description, .eco-hero .hero-actions {

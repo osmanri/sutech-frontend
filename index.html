@@ -14,9 +14,11 @@
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="css/app.css?v=7.1.0" />
   <link rel="stylesheet" href="css/theme.css?v=8.0.0" />
-  <link rel="stylesheet" href="css/palette.css?v=1" />
-  <link rel="stylesheet" href="css/fieldbook.css?v=1" />
-  <link rel="stylesheet" href="css/motion.css?v=8.0.0" />
+  <link rel="stylesheet" href="css/palette.css?v=2" />
+  <link rel="stylesheet" href="css/fieldbook.css?v=2" />
+  <link rel="stylesheet" href="css/motion.css?v=8.1.0" />
+  <link rel="stylesheet" href="css/interactions.css?v=1" />
+  <script defer src="js/interactions.js?v=1"></script>
   <script defer src="vendor/leaflet/leaflet.js"></script>
   <script async src="https://telegram.org/js/telegram-web-app.js" onload="window.dispatchEvent(new Event('telegram-ready'))"></script>
   <script defer src="js/serverless-location.js?v=5.10.61"></script>
@@ -37,7 +39,7 @@
       <div class="language-switch" role="group" aria-label="Выбор языка" data-copy-aria="languageAria"><span class="language-switch__indicator" aria-hidden="true"></span><button type="button" id="langBtnRu" onclick="setLanguage('ru')">RU</button><button type="button" id="langBtnKz" onclick="setLanguage('kz')">ҚАЗ</button><button type="button" id="langBtnEn" onclick="setLanguage('en')">EN</button></div>
     </div>
   </header>
-  <section class="eco-hero" aria-labelledby="heroTitle">
+  <section class="eco-hero su-backdrop" aria-labelledby="heroTitle">
     <div class="hero-copy">
       <h1 id="heroTitle"><span data-copy="heroTitleTop">Полив по</span> <em data-copy="heroTitleAccent">данным поля</em></h1>
       <p class="hero-description" data-copy="heroDescription">Укажите участок и культуру, чтобы рассчитать полив с учётом погоды.</p>

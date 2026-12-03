@@ -13,6 +13,7 @@
 | `js/theme.js`, `css/theme.css` | Автоматическая тема устройства/Telegram |
 | `css/app.css`, `css/fieldbook.css` | Разметка и оформление рабочего экрана с картой |
 | `css/palette.css`, `css/motion.css` | Палитра светлой и тёмной темы, анимации с поддержкой `prefers-reduced-motion` |
+| `css/interactions.css`, `js/interactions.js` | Лучи на обложке, отклик кнопок на нажатие, смена стрелки, выделение выбранной карточки и появление разделов |
 | `js/field-guidance.js` | Подсказки по незаполненным полям |
 | `js/calculation-recovery.js` | Восстановление ввода после сбоя погоды |
 | `js/serverless-*.js` | Передача данных боту |
@@ -38,7 +39,9 @@ node --test test_*.cjs
 
 Страница результатов проверяется `test_results.cjs` (целостность данных и совпадение переводов).
 
-Файлы `test_*.cjs` проверяют расчёты, карту, локализацию, погоду и темы. Файлы `test_theme_ui.js`, `test_theme_motion.js` и `test_button_motion.js` запускаются в открытом браузере командой `playwright-cli run-code --filename=<файл>`.
+Файлы `test_*.cjs` проверяют расчёты, карту, локализацию, погоду и темы. Файлы `test_theme_ui.js`, `test_theme_motion.js`, `test_button_motion.js` и `test_interactions_ui.js` запускаются в открытом браузере командой `playwright-cli run-code --filename=<файл>`.
+
+Референсы анимаций Animata: [Animated Beam](https://animata.design/docs/background/animated-beam), [Ripple Button](https://animata.design/docs/button/ripple-button), [Slide Arrow](https://animata.design/docs/button/slide-arrow-button), [Animated Border Trail](https://animata.design/docs/container/animated-border-trail) и [Aperture Reveal](https://animata.design/docs/scroll/aperture-reveal).
 
 ## English
 

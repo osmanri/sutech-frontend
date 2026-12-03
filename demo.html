@@ -12,6 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/site.css?v=1" />
+  <link rel="stylesheet" href="css/interactions.css?v=2" />
+  <script defer src="js/interactions.js?v=2"></script>
   <style>
     .demo-grid{display:grid;gap:16px;grid-template-columns:1fr}
     @media(min-width:860px){.demo-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}.demo-grid .inputs{position:sticky;top:96px}}
@@ -47,7 +49,7 @@
   </style>
   <script defer src="js/site.js?v=1"></script>
   <script defer src="js/crops-catalog.js?v=1"></script>
-  <script type="module" src="js/demo.js?v=2"></script>
+  <script type="module" src="js/demo.js?v=3"></script>
 </head>
 <body>
   <header class="site-top glass">
@@ -57,6 +59,7 @@
   </header>
   <main class="page" id="main">
     <section class="hero-band">
+      <div class="su-beams" aria-hidden="true"></div>
       <p class="eyebrow" data-c="eyebrow">Live demo · no Telegram needed</p>
       <h1 data-c="title">Try Su-Tech in your browser</h1>
       <p data-c="lead"></p>
@@ -76,12 +79,18 @@
           <div><label for="area" data-c="area">Area, ha</label><input id="area" type="number" min="0.01" max="49999" step="0.01" inputmode="decimal" /></div>
         </div>
         <label for="moisture_condition" data-c="moisture">Soil moisture yesterday</label><select id="moisture_condition"></select>
-        <div class="range-head"><label for="day_of_growth" data-c="day">Days since sowing</label><output id="out-day" for="day_of_growth"></output></div>
-        <input id="day_of_growth" type="range" min="0" max="135" step="1" />
-        <div class="range-head"><label for="et0" data-c="et0">ET₀</label><output id="out-et0" for="et0"></output></div>
-        <input id="et0" type="range" min="0" max="12" step="0.1" />
-        <div class="range-head"><label for="rain" data-c="rain">Rain</label><output id="out-rain" for="rain"></output></div>
-        <input id="rain" type="range" min="0" max="40" step="0.5" />
+        <div class="range-meter">
+          <div class="range-head"><label for="day_of_growth" data-c="day">Days since sowing</label><output id="out-day" for="day_of_growth"></output></div>
+          <input id="day_of_growth" type="range" min="0" max="135" step="1" />
+        </div>
+        <div class="range-meter">
+          <div class="range-head"><label for="et0" data-c="et0">ET₀</label><output id="out-et0" for="et0"></output></div>
+          <input id="et0" type="range" min="0" max="12" step="0.1" />
+        </div>
+        <div class="range-meter">
+          <div class="range-head"><label for="rain" data-c="rain">Rain</label><output id="out-rain" for="rain"></output></div>
+          <input id="rain" type="range" min="0" max="40" step="0.5" />
+        </div>
         <fieldset><legend data-c="pump">Pump</legend>
           <div class="row3">
             <div><label for="pump_power_kw" data-c="power">kW</label><input id="pump_power_kw" type="number" min="0.1" step="0.1" inputmode="decimal" /></div>

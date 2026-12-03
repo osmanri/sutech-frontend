@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="css/theme.css?v=7.1.0" />
   <link rel="stylesheet" href="css/glass.css?v=7.1.0" />
   <link rel="stylesheet" href="css/motion.css?v=7.1.0" />
+  <link rel="stylesheet" href="css/interactions.css?v=2" />
+  <script defer src="js/interactions.js?v=2"></script>
   <script defer src="vendor/leaflet/leaflet.js"></script>
   <script async src="https://telegram.org/js/telegram-web-app.js" onload="window.dispatchEvent(new Event('telegram-ready'))"></script>
   <script defer src="js/serverless-location.js?v=5.10.61"></script>
@@ -46,6 +48,8 @@
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
   <section class="eco-hero" aria-labelledby="heroTitle">
     <div class="hero-ambient hero-ambient-one" aria-hidden="true"></div><div class="hero-ambient hero-ambient-two" aria-hidden="true"></div>
+    <div class="su-beams" aria-hidden="true"></div>
+    <div class="led-board" data-led-board aria-hidden="true"></div>
     <div class="hero-copy">
       <h1 id="heroTitle"><span data-copy="heroTitleTop">Точный полив.</span> <em data-copy="heroTitleAccent">Живое поле.</em></h1>
       <p class="hero-description" data-copy="heroDescription">Погода и данные поля подскажут, когда и сколько поливать.</p>

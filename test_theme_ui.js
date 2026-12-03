@@ -35,6 +35,7 @@ async page => {
   await page.goto(base+'?lang=ru&v=5.10.70');
   await page.evaluate(()=>{
     tg={initData:'theme-ui-test',platform:'tdesktop',HapticFeedback:{notificationOccurred(){},impactOccurred(){}}};
+    window.Telegram={WebApp:tg};
     window.__focusCalls=[];window.__scrollCalls=[];
     const focus=HTMLElement.prototype.focus,scroll=Element.prototype.scrollIntoView;
     HTMLElement.prototype.focus=function(options){window.__focusCalls.push({id:this.id,options});return focus.call(this,options);};

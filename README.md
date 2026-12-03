@@ -13,6 +13,7 @@
 | `js/theme.js`, `css/theme.css` | Автоматическая тема устройства/Telegram |
 | `css/app.css`, `css/glass.css` | Прежнее оформление Mini App в цветах логотипа |
 | `css/motion.css` | Отдельный слой анимаций без изменений дизайна |
+| `css/interactions.css`, `js/interactions.js` | LED-капля, лучи, волна от нажатия, блик кнопок, анимации карточек, шкал и графиков |
 | `js/field-guidance.js` | Подсказки по незаполненным полям |
 | `js/calculation-recovery.js` | Восстановление ввода после сбоя погоды |
 | `js/serverless-*.js` | Передача данных боту |
@@ -38,7 +39,9 @@ node --test test_*.cjs
 
 Страница результатов проверяется `test_results.cjs` (целостность данных и совпадение переводов).
 
-Файлы `test_*.cjs` проверяют расчёты, карту, локализацию, погоду и темы. Файлы `test_theme_ui.js`, `test_theme_motion.js` и `test_button_motion.js` запускаются в открытом браузере командой `playwright-cli run-code --filename=<файл>`.
+Файлы `test_*.cjs` проверяют расчёты, карту, локализацию, погоду и темы. Файлы `test_theme_ui.js`, `test_theme_motion.js`, `test_button_motion.js` и `test_interactions_ui.js` запускаются в открытом браузере командой `playwright-cli run-code --filename=<файл>`.
+
+Референсы Animata. [LED Board](https://animata.design/docs/card/led-board), [Animated Beam](https://animata.design/docs/background/animated-beam), [Ripple Button](https://animata.design/docs/button/ripple-button), [Shining Button](https://animata.design/docs/button/shining-button), [Status Button](https://animata.design/docs/button/status-button), [Animated Border Trail](https://animata.design/docs/container/animated-border-trail), [Water Tracker](https://animata.design/docs/widget/water-tracker) и [Bar Chart](https://animata.design/docs/graphs/bar-chart).
 
 ## English
 

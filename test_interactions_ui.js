@@ -10,12 +10,17 @@ async page => {
   const crop = page.locator('#cropCard_tomato');
   const palette = () => page.evaluate(() => {
     const style = getComputedStyle(document.documentElement);
-    return [style.getPropertyValue('--canvas').trim(), style.getPropertyValue('--forest').trim(), style.getPropertyValue('--leaf-bright').trim()];
+    return [style.getPropertyValue('--g-bg').trim(), style.getPropertyValue('--g-forest-700').trim(), style.getPropertyValue('--g-leaf-400').trim()];
   });
   const light = await palette();
   if (light.join(',') !== '#f3f8ee,#015133,#95d42e') throw new Error(`Original light palette missing: ${light}`);
 
-  const beam = await page.locator('.eco-hero').evaluate(element => getComputedStyle(element, '::after').animationName);
+  const glass = await page.locator('.app-header').evaluate(element => getComputedStyle(element).backdropFilter);
+  if (!glass.includes('blur(20px)')) throw new Error(`Original Liquid Glass is missing: ${glass}`);
+  if ((await page.locator('#heroTitle').innerText()).replace(/\s+/g, ' ') !== 'Точный полив. Живое поле.') throw new Error('Original title is missing');
+  const board = page.locator('.eco-hero [data-led-board]');
+  if (await board.locator('.led-lit').count() < 20 || !await board.isVisible()) throw new Error('LED drop is missing');
+  const beam = await page.locator('.eco-hero .su-beams').evaluate(element => getComputedStyle(element).animationName);
   if (beam !== 'su-beams') throw new Error(`Background animation missing: ${beam}`);
   const arrow = page.locator('.hero-cta .motion-arrow svg:last-child');
   const arrowStart = await arrow.evaluate(element => getComputedStyle(element).transform);
@@ -68,13 +73,19 @@ async page => {
   await crop.locator('.su-ripple').waitFor({ state: 'detached' });
   await crop.press('Enter');
   if (await crop.locator('.su-ripple').count()) throw new Error('Reduced-motion control animated');
-  const reduced = await page.locator('.eco-hero').evaluate(element => getComputedStyle(element, '::after').animationName);
+  const reduced = await page.locator('.eco-hero .su-beams').evaluate(element => getComputedStyle(element).animationName);
   if (reduced !== 'none') throw new Error('Background ignored reduced motion');
+  const reducedLed = await board.locator('.led-lit').first().evaluate(element => getComputedStyle(element).animationName);
+  if (reducedLed !== 'none') throw new Error('LED board ignored reduced motion');
 
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' });
   await page.goto(`${origin}/demo.html?lang=ru`);
   const reset = page.locator('.reset');
+  const rain = page.locator('#rain');
+  await rain.focus();
+  await rain.press('End');
+  if (await rain.evaluate(element => element.style.getPropertyValue('--range-fill')) !== '100%') throw new Error('Rain slider does not reflect its value');
   await reset.click();
   await waitForRipple(reset);
-  return { originalPalette: true, heroBackground: true, slidingArrow: true, pointerRipple: true, keyboardRipple: true, selectedCard: true, disabledSafe: true, reducedMotion: true, demoRipple: true };
+  return { originalGlass: true, ledBoard: true, heroBackground: true, slidingArrow: true, pointerRipple: true, keyboardRipple: true, selectedCard: true, disabledSafe: true, reducedMotion: true, demoRipple: true, rangeFill: true };
 };

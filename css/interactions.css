@@ -25,9 +25,6 @@
   inset: 50% 9% auto auto;
   transform: translateY(-50%);
   width: clamp(90px, 20vw, 220px);
-  display: grid;
-  grid-template-columns: repeat(11, minmax(0, 1fr));
-  gap: clamp(2px, .38vw, 6px);
   padding: clamp(10px, 1.8vw, 24px);
   border: 1px solid rgb(214 242 166 / .3);
   border-radius: clamp(12px, 2vw, 26px);
@@ -35,9 +32,56 @@
   box-shadow: inset 0 1px rgb(255 255 255 / .21), 0 20px 34px -14px rgb(0 36 26 / .6);
 }
 .led-board:empty { display: none; }
-.led-board span { aspect-ratio: 1; border-radius: 50%; background: rgb(185 224 122 / .13); }
+.led-pixels {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: clamp(2px, .38vw, 6px);
+  position: relative;
+  overflow: hidden;
+}
+.led-pixels span { aspect-ratio: 1; border-radius: 50%; background: rgb(185 224 122 / .13); }
 .led-board .led-lit { background: var(--effect-leaf); box-shadow: 0 0 .42em rgb(149 212 46 / .34); }
 .led-board .led-highlight { background: var(--effect-lime); }
+.led-toggle {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  right: -2px;
+  bottom: -2px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  color: var(--effect-lime);
+  background: transparent;
+  cursor: pointer;
+}
+html body .led-toggle::before {
+  content: '';
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 1px solid rgb(214 242 166 / .32);
+  background: rgb(0 36 26 / .86);
+}
+html body .led-toggle::after {
+  content: '' !important;
+  position: absolute;
+  inset: auto;
+  z-index: 1;
+  opacity: 1;
+  transform: none;
+  width: 7px;
+  height: 9px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+html body .led-toggle[aria-pressed=true]::after {
+  clip-path: polygon(0 0, 32% 0, 32% 100%, 68% 100%, 68% 0, 100% 0, 100% 100%, 0 100%);
+}
+.led-toggle:focus-visible { outline: 2px solid var(--effect-lime); outline-offset: -5px; }
 
 @property --su-trail-angle {
   syntax: '<angle>';
@@ -91,6 +135,12 @@ html body :is(.hero-cta, .submit-button):is(:hover, :focus-visible) > span:first
   43% { filter: brightness(1.7); }
 }
 
+@keyframes su-led-glint {
+  0%, 22% { opacity: 0; transform: translateX(-135%) skewX(-22deg); }
+  43% { opacity: .47; }
+  65%, 100% { opacity: 0; transform: translateX(275%) skewX(-22deg); }
+}
+
 @keyframes su-led-border {
   from { opacity: 0; --su-trail-angle: 0deg; }
   22%, 78% { opacity: .9; }
@@ -108,6 +158,7 @@ html body :is(.hero-cta, .submit-button):is(:hover, :focus-visible) > span:first
 }
 
 @keyframes su-chart-bar { from { scale: .06 1; } to { scale: 1 1; } }
+@keyframes su-method-timeline { from { scale: 1 0; } to { scale: 1 1; } }
 
 .submit-button[aria-busy=true] .motion-arrow svg { visibility: hidden; }
 .submit-button[aria-busy=true] .motion-arrow::before {
@@ -130,9 +181,35 @@ html body :is(.hero-cta, .submit-button):is(:hover, :focus-visible) > span:first
 
 @media (prefers-reduced-motion: no-preference) {
   .su-beams { animation: su-beams 2.1s var(--ease-enter) 2; }
-  .led-lit { animation: su-led-scan 560ms ease both; animation-delay: var(--led-delay); }
-  .led-board:hover .led-lit { animation-name: su-led-hover; }
-  @keyframes su-led-hover { 0%, 100% { filter: brightness(1); } 46% { filter: brightness(1.8); } }
+  .led-pixels span {
+    transition: background-color 480ms var(--ease-enter), box-shadow 480ms var(--ease-enter);
+    transition-delay: var(--led-delay);
+  }
+  html body .led-board[data-led-active=true] .led-lit { animation: su-led-scan 620ms ease both; animation-delay: var(--led-delay); }
+  .led-pixels::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 0;
+    width: 42%;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent, var(--effect-lime), transparent);
+  }
+  .led-board[data-led-active=true] .led-pixels::before { animation: su-led-glint 2.4s ease-in-out infinite; }
+  @media (hover: hover) {
+    .led-board::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle 62px at var(--led-x, 50%) var(--led-y, 50%), #d6f2a63d, transparent);
+      transition: opacity 180ms ease;
+    }
+    .led-board:hover::before { opacity: 1; }
+  }
   @supports (mask-composite: exclude) {
     .led-board::after {
       content: "";
@@ -188,7 +265,22 @@ html body :is(.hero-cta, .submit-button):is(:hover, :focus-visible) > span:first
     }
     .page > .block:focus-within, body > main > .card:focus-within { animation: none; }
     .bar i { transform-origin: left; animation: su-chart-bar linear both; animation-timeline: view(); animation-range: entry 0% entry 120%; }
+    #how.steps { position: relative; }
+    #how.steps::after {
+      content: '';
+      position: absolute;
+      inset: 26px auto 26px 25px;
+      width: 2px;
+      z-index: 0;
+      pointer-events: none;
+      transform-origin: top;
+      background: var(--effect-leaf);
+      animation: su-method-timeline linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 58%;
+    }
+    #how.steps li::before { z-index: 1; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) { html body .su-ripple { display: none; } }
+@media (prefers-reduced-motion: reduce) { html body :is(.su-ripple, .led-toggle) { display: none; } }

@@ -9,7 +9,7 @@ async page => {
     for (const scheme of ['dark','light']) {
       await page.emulateMedia({colorScheme:scheme,reducedMotion:'reduce'});
       await page.goto(base+'?lang=ru&v=5.10.70');
-      await page.waitForFunction(expected=>document.documentElement.dataset.theme===expected,scheme);
+      await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
       await page.locator('[data-crop="tomato"]').click();
       for (const lang of ['kz','en','ru']) {
         await page.evaluate(lang=>setLanguage(lang),lang);
@@ -20,8 +20,7 @@ async page => {
             .map(selector=>{const s=getComputedStyle(document.querySelector(selector));return {selector,bg:s.backgroundColor,color:s.color,image:s.backgroundImage};})
         }));
         if(state.overflow)throw Error('Overflow '+width+' '+lang+' '+scheme);
-        if(state.theme!==scheme)throw Error('Wrong theme');
-        if(scheme==='dark'&&state.controls.some(x=>/rgb\((?:25[0-5]|24\d), (?:25[0-5]|24\d), (?:25[0-5]|24\d)\)/.test(x.bg+' '+x.image)))throw Error('White surface '+JSON.stringify(state));
+        if(state.theme!=='light')throw Error('Device preference overrode light theme');
       }
       await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
       await page.screenshot({path:`output/screenshots/theme-${scheme}-${width}.png`});
@@ -65,7 +64,7 @@ async page => {
   await page.emulateMedia({colorScheme:'light'});
   await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
   await page.emulateMedia({colorScheme:'dark'});
-  await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+  await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
   if(errors.length)throw Error(JSON.stringify(errors));
-  return {results,validation:behavior,liveThemeSwitch:true,errors};
+  return {results,validation:behavior,lightThemeOnPreferenceChange:true,errors};
 }

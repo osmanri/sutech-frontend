@@ -1,6 +1,6 @@
 # Su-Tech Mini App
 
-Интерфейс Su-Tech: карта поля, ввод культуры, почвы, способа полива и насоса, три языка (RU / KZ / EN), светлая и тёмная темы. Открывается внутри Telegram как Mini App и отправляет данные боту; расчёт выполняет [sutech-core](https://github.com/osmanri/sutech-core).
+Интерфейс Su-Tech включает карту поля, выбор культуры, почвы, способа полива и данные насоса. Светлое оформление доступно на русском, казахском и английском. Mini App открывается внутри Telegram и отправляет данные боту. Расчёт выполняет [sutech-core](https://github.com/osmanri/sutech-core).
 
 [🤖 Бот](https://t.me/Su_Tech_bot) · [🗺 Mini App](https://app8796056339.tgcloud.ai/) · [English below](#english)
 
@@ -10,10 +10,10 @@
 |---|---|
 | `index.html` | Страница и тексты |
 | `js/app.js` | Форма, карта поля (Leaflet), переключение языка |
-| `js/theme.js`, `css/theme.css` | Автоматическая тема устройства/Telegram |
+| `js/theme.js`, `css/theme.css` | Светлое оформление и настройка рамки Mini App в Telegram |
 | `css/app.css`, `css/glass.css` | Прежнее оформление Mini App в цветах логотипа |
 | `css/motion.css` | Отдельный слой анимаций без изменений дизайна |
-| `css/interactions.css`, `js/interactions.js` | LED-капля, лучи, волна от нажатия, блик кнопок, анимации карточек, шкал и графиков |
+| `css/interactions.css`, `js/interactions.js`, `js/led-board.js` | Смена LED-рисунков, блики, волна от нажатия и анимации карточек, шкал и графиков |
 | `js/field-guidance.js` | Подсказки по незаполненным полям |
 | `js/calculation-recovery.js` | Восстановление ввода после сбоя погоды |
 | `js/serverless-*.js` | Передача данных боту |
@@ -41,7 +41,7 @@ node --test test_*.cjs
 
 Файлы `test_*.cjs` проверяют расчёты, карту, локализацию, погоду и темы. Файлы `test_theme_ui.js`, `test_theme_motion.js`, `test_button_motion.js` и `test_interactions_ui.js` запускаются в открытом браузере командой `playwright-cli run-code --filename=<файл>`.
 
-Референсы Animata. [LED Board](https://animata.design/docs/card/led-board), [Animated Beam](https://animata.design/docs/background/animated-beam), [Ripple Button](https://animata.design/docs/button/ripple-button), [Shining Button](https://animata.design/docs/button/shining-button), [Status Button](https://animata.design/docs/button/status-button), [Animated Border Trail](https://animata.design/docs/container/animated-border-trail), [Water Tracker](https://animata.design/docs/widget/water-tracker) и [Bar Chart](https://animata.design/docs/graphs/bar-chart).
+Референсы Animata. [LED Board](https://animata.design/docs/card/led-board), [Shape Shifter](https://animata.design/docs/hero/shape-shifter), [Cursor Tracker](https://animata.design/docs/container/cursor-tracker), [Animated Timeline](https://animata.design/docs/progress/animatedtimeline), [Animated Beam](https://animata.design/docs/background/animated-beam), [Ripple Button](https://animata.design/docs/button/ripple-button), [Shining Button](https://animata.design/docs/button/shining-button), [Status Button](https://animata.design/docs/button/status-button), [Animated Border Trail](https://animata.design/docs/container/animated-border-trail), [Water Tracker](https://animata.design/docs/widget/water-tracker) и [Bar Chart](https://animata.design/docs/graphs/bar-chart).
 
 ## English
 

@@ -5,7 +5,7 @@ async page => {
   const snapshots = {};
   for (const theme of ['light','dark']) {
     await page.emulateMedia({colorScheme:theme});
-    await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+    await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
     await page.locator('#fieldTypeBtn_open').click();
     await page.locator('#salinityBtn_no').click();
     await page.mouse.move(0,0);

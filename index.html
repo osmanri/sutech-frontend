@@ -5,19 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Su-Tech — Smart Irrigation</title>
   <meta id="pageDesc" name="description" content="Карта поля и точный расчет полива Su-Tech" />
+  <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#ffffff" />
-  <script src="js/theme.js?v=5.10.71"></script>
+  <script src="js/theme.js?v=5.11.0"></script>
   <link rel="icon" href="img/sutech-leaf-logo-transparent.png?v=5.10.35" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="css/app.css?v=7.1.0" />
-  <link rel="stylesheet" href="css/theme.css?v=7.1.0" />
-  <link rel="stylesheet" href="css/glass.css?v=7.1.0" />
+  <link rel="stylesheet" href="css/theme.css?v=7.2.0" />
+  <link rel="stylesheet" href="css/glass.css?v=7.2.0" />
   <link rel="stylesheet" href="css/motion.css?v=7.1.0" />
-  <link rel="stylesheet" href="css/interactions.css?v=2" />
-  <script defer src="js/interactions.js?v=2"></script>
+  <link rel="stylesheet" href="css/interactions.css?v=3" />
+  <script defer src="js/interactions.js?v=3"></script>
+  <script defer src="js/led-board.js?v=1"></script>
   <script defer src="vendor/leaflet/leaflet.js"></script>
   <script async src="https://telegram.org/js/telegram-web-app.js" onload="window.dispatchEvent(new Event('telegram-ready'))"></script>
   <script defer src="js/serverless-location.js?v=5.10.61"></script>
@@ -49,7 +51,7 @@
   <section class="eco-hero" aria-labelledby="heroTitle">
     <div class="hero-ambient hero-ambient-one" aria-hidden="true"></div><div class="hero-ambient hero-ambient-two" aria-hidden="true"></div>
     <div class="su-beams" aria-hidden="true"></div>
-    <div class="led-board" data-led-board aria-hidden="true"></div>
+    <div class="led-board" data-led-board></div>
     <div class="hero-copy">
       <h1 id="heroTitle"><span data-copy="heroTitleTop">Точный полив.</span> <em data-copy="heroTitleAccent">Живое поле.</em></h1>
       <p class="hero-description" data-copy="heroDescription">Погода и данные поля подскажут, когда и сколько поливать.</p>

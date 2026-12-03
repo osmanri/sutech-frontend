@@ -20,6 +20,16 @@ async page => {
   if ((await page.locator('#heroTitle').innerText()).replace(/\s+/g, ' ') !== 'Точный полив. Живое поле.') throw new Error('Original title is missing');
   const board = page.locator('.eco-hero [data-led-board]');
   if (await board.locator('.led-lit').count() < 20 || !await board.isVisible()) throw new Error('LED drop is missing');
+  if (await board.getAttribute('data-scene') !== 'drop') throw new Error('LED board did not start on the drop');
+  const firstPattern = await board.locator('.led-pixels').evaluate(element => element.innerHTML);
+  await page.waitForFunction(() => document.querySelector('[data-led-board]').dataset.scene === 'sprout');
+  if (await board.locator('.led-pixels').evaluate(element => element.innerHTML) === firstPattern) throw new Error('LED picture did not change');
+  const toggle = board.locator('.led-toggle');
+  await toggle.focus();
+  await toggle.press('Space');
+  if (await toggle.getAttribute('aria-pressed') !== 'false' || await board.getAttribute('data-led-active') !== 'false') throw new Error('LED board did not pause from the keyboard');
+  await toggle.press('Space');
+  await page.waitForFunction(() => document.querySelector('[data-led-board]').dataset.scene === 'sun');
   const beam = await page.locator('.eco-hero .su-beams').evaluate(element => getComputedStyle(element).animationName);
   if (beam !== 'su-beams') throw new Error(`Background animation missing: ${beam}`);
   const arrow = page.locator('.hero-cta .motion-arrow svg:last-child');
@@ -67,9 +77,8 @@ async page => {
   if (await gps.locator('.su-ripple').count()) throw new Error('Disabled control animated');
 
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
-  await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
-  const dark = await palette();
-  if (dark.join(',') !== '#04150f,#015133,#95d42e') throw new Error(`Original dark palette missing: ${dark}`);
+  await page.waitForFunction(() => document.querySelector('[data-led-board]').dataset.scene === 'drop');
+  if ((await palette()).join(',') !== light.join(',') || await toggle.isVisible()) throw new Error('Dark OS or reduced motion changed the light fallback');
   await crop.locator('.su-ripple').waitFor({ state: 'detached' });
   await crop.press('Enter');
   if (await crop.locator('.su-ripple').count()) throw new Error('Reduced-motion control animated');
@@ -87,5 +96,5 @@ async page => {
   if (await rain.evaluate(element => element.style.getPropertyValue('--range-fill')) !== '100%') throw new Error('Rain slider does not reflect its value');
   await reset.click();
   await waitForRipple(reset);
-  return { originalGlass: true, ledBoard: true, heroBackground: true, slidingArrow: true, pointerRipple: true, keyboardRipple: true, selectedCard: true, disabledSafe: true, reducedMotion: true, demoRipple: true, rangeFill: true };
+  return { originalGlass: true, lightOnly: true, ledSequence: true, ledPause: true, heroBackground: true, slidingArrow: true, pointerRipple: true, keyboardRipple: true, selectedCard: true, disabledSafe: true, reducedMotion: true, demoRipple: true, rangeFill: true };
 };

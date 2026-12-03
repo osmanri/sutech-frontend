@@ -25,3 +25,4 @@ html { color-scheme: light; }
 }
 .location-prompt[hidden] { display: none; }
 .location-prompt:focus { outline: none; }
+#soilChips, #moistureChips { grid-template-columns: repeat(2,minmax(0,1fr)); }

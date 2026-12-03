@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="css/app.css?v=7.1.0" />
-  <link rel="stylesheet" href="css/theme.css?v=7.2.0" />
+  <link rel="stylesheet" href="css/theme.css?v=7.3.0" />
   <link rel="stylesheet" href="css/glass.css?v=7.2.0" />
   <link rel="stylesheet" href="css/motion.css?v=7.1.0" />
   <link rel="stylesheet" href="css/interactions.css?v=3" />
@@ -26,9 +26,9 @@
   <script defer src="js/serverless-transport.js?v=5.10.61"></script>
   <script defer src="js/field-guidance.js?v=5.10.58"></script>
   <script defer src="js/crops-catalog.js?v=1"></script>
-  <script defer src="js/balance.js?v=7.1.0"></script>
+  <script defer src="js/balance.js?v=7.2.0"></script>
   <script defer src="js/calculation-recovery.js?v=5.10.60"></script>
-  <script defer src="js/app.js?v=7.1.0"></script>
+  <script defer src="js/app.js?v=7.2.0"></script>
 </head>
 <body>
   <div class="signal-strip" aria-hidden="true">
@@ -391,56 +391,57 @@
       <button type="button" class="chip-btn" data-soil="sand" onclick="setSoilType('sand')" role="radio" aria-checked="false">
         <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c3-2 5-2 8 0s5 2 8 0M5 12c2-1.5 4-1.5 6 0s4 1.5 8 0M8 7h8"/></svg><span data-balance-copy="sand">Песок</span>
       </button>
-      <button type="button" class="chip-btn chip-active" data-soil="loam" onclick="setSoilType('loam')" role="radio" aria-checked="true">
+      <button type="button" class="chip-btn" data-soil="loam" onclick="setSoilType('loam')" role="radio" aria-checked="false">
         <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10M12 13c-4 0-7-2-7-6 4 0 7 2 7 6Zm0-3c4 0 7-2 7-6-4 0-7 2-7 6ZM5 21h14"/></svg><span data-balance-copy="loam">Суглинок</span>
       </button>
       <button type="button" class="chip-btn" data-soil="clay" onclick="setSoilType('clay')" role="radio" aria-checked="false">
         <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 8-3 8 3-8 3-8-3Zm0 5 8 3 8-3M4 17l8 3 8-3"/></svg><span data-balance-copy="clay">Глина</span>
       </button>
+      <button type="button" class="chip-btn chip-active" data-soil="unknown" onclick="setSoilType('unknown')" role="radio" aria-checked="true"><span data-balance-copy="soilUnknown">Не знаю</span></button>
     </div>
-    <input type="hidden" id="soilType" value="loam" />
+    <input type="hidden" id="soilType" value="unknown" />
     <details id="soilHelp" class="field-help">
       <summary data-balance-copy="soilHelp">Как определить?</summary>
       <p id="soilHelpText" class="balance-help field-help__text"></p>
     </details>
 
-    <label for="growthDay" data-balance-copy="day">Дней от посадки</label>
-    <div class="growth-stepper">
-      <button type="button" onclick="changeGrowthDay(-1)" data-balance-aria="decreaseDay" aria-label="Уменьшить число дней"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-      <div class="growth-value"><input id="growthDay" type="text" inputmode="numeric" placeholder="—" autocomplete="off"/><span data-balance-copy="daySuffix">дн.</span></div>
-      <button type="button" onclick="changeGrowthDay(1)" data-balance-aria="increaseDay" aria-label="Увеличить число дней"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-    </div>
-    <p class="balance-help" data-balance-copy="dayHint">Укажите возраст культуры или выберите дату посева ниже.</p>
-    <details id="plantingDateDetails"><summary data-balance-copy="dateOption">Знаю дату посева, но не число дней</summary>
-      <label for="plantingDate" data-balance-copy="dateLabel">Дата посева или посадки</label>
-      <input id="plantingDate" type="date" autocomplete="off" />
-    </details>
-    <details id="growthStageHelp" class="field-help">
-      <summary data-balance-copy="stageHelp">Не знаю дату посадки</summary>
+    <details id="growthStageHelp" class="field-help" open>
+      <summary data-balance-copy="stageHelp">Как сейчас выглядят растения?</summary>
       <p class="balance-help" data-balance-copy="stageHelpIntro">Выберите стадию по виду растений. Возраст будет приблизительным.</p>
       <fieldset class="growth-stage-options">
         <legend id="growthStageLabel" class="sr-only" data-balance-copy="stageLabel">Стадия роста</legend>
-        <button type="button" data-growth-stage="initial" aria-pressed="false"><strong data-stage-label></strong><span data-stage-description></span></button>
+        <button type="button" id="growthStageInitial" data-growth-stage="initial" aria-pressed="false"><strong data-stage-label></strong><span data-stage-description></span></button>
         <button type="button" data-growth-stage="development" aria-pressed="false"><strong data-stage-label></strong><span data-stage-description></span></button>
         <button type="button" data-growth-stage="middle" aria-pressed="false"><strong data-stage-label></strong><span data-stage-description></span></button>
         <button type="button" data-growth-stage="late" aria-pressed="false"><strong data-stage-label></strong><span data-stage-description></span></button>
       </fieldset>
     </details>
     <p id="growthEstimateNote" class="balance-help growth-estimate-note" role="status" hidden></p>
+    <details id="plantingDateDetails"><summary data-balance-copy="dateOption">Знаю дату или сколько дней прошло</summary>
+      <label for="plantingDate" data-balance-copy="dateLabel">Дата посева или посадки</label>
+      <input id="plantingDate" type="date" autocomplete="off" />
+    <label for="growthDay" data-balance-copy="day">Дней от посадки</label>
+    <div class="growth-stepper">
+      <button type="button" onclick="changeGrowthDay(-1)" data-balance-aria="decreaseDay" aria-label="Уменьшить число дней"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <div class="growth-value"><input id="growthDay" type="text" inputmode="numeric" placeholder="—" autocomplete="off"/><span data-balance-copy="daySuffix">дн.</span></div>
+      <button type="button" onclick="changeGrowthDay(1)" data-balance-aria="increaseDay" aria-label="Увеличить число дней"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+    </details>
 
     <label id="moistureLabel" data-balance-copy="moisture">Состояние почвы</label>
     <div id="moistureChips" class="segmented-chips" role="radiogroup" aria-labelledby="moistureLabel">
       <button type="button" class="chip-btn" data-moisture="recent" onclick="setMoistureCondition('recent')" role="radio" aria-checked="false">
         <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.3 6 11a6 6 0 0 1-12 0c0-4.7 6-11 6-11Z"/><path d="M9.5 15.5c.7 1 1.5 1.5 2.5 1.5"/></svg><span data-balance-copy="moistureRecent">Недавно полито</span>
       </button>
-      <button type="button" class="chip-btn chip-active" data-moisture="normal" onclick="setMoistureCondition('normal')" role="radio" aria-checked="true">
+      <button type="button" class="chip-btn" data-moisture="normal" onclick="setMoistureCondition('normal')" role="radio" aria-checked="false">
         <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C11 4 6 8 6 15c5 1 9 0 12-4 2-2 2-5 2-7Z"/><path d="M4 20c3-6 7-10 13-13"/></svg><span data-balance-copy="moistureNormal">В норме</span>
       </button>
       <button type="button" class="chip-btn" data-moisture="dry" onclick="setMoistureCondition('dry')" role="radio" aria-checked="false">
         <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-balance-copy="moistureDry">Сухая</span>
       </button>
+      <button type="button" class="chip-btn chip-active" data-moisture="unknown" onclick="setMoistureCondition('unknown')" role="radio" aria-checked="true"><span data-balance-copy="moistureUnknown">Ещё не проверял</span></button>
     </div>
-    <input type="hidden" id="moistureCondition" value="normal" />
+    <input type="hidden" id="moistureCondition" value="unknown" />
 
     <p class="balance-help balance-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-balance-copy="moistureHint">Выберите понятное состояние — запас влаги в миллиметрах система рассчитает сама.</span></p>
     <p id="riceBalanceNote" class="balance-help hidden" data-balance-copy="rice">Для риса рассчитывается норма затопления чека (слой 10–15 см + фильтрация в грунт).</p>
@@ -618,7 +619,7 @@
         <strong id="recoveryTitle"></strong><p id="recoveryBody"></p>
         <div class="calculation-recovery__actions"><button type="button" id="recoveryAction"></button><button type="button" id="recoveryDismiss"></button></div>
       </div>
-      <div class="summary-heading"><div><p class="eyebrow" data-copy="summaryEyebrow">ГОТОВЫ К СЛЕДУЮЩЕМУ ШАГУ?</p><h2 id="summaryTitle">Ваш расчет полива</h2></div><span id="summaryStatusBadge"></span></div>
+      <div class="summary-heading"><div><p class="eyebrow" data-copy="summaryEyebrow">ГОТОВЫ К СЛЕДУЮЩЕМУ ШАГУ?</p><h2 id="summaryTitle">Ваш расчет полива</h2></div><span id="summaryStatusBadge" aria-live="polite"></span></div>
       <dl class="summary-grid"><div><dt id="sumLabelCoords"></dt><dd id="sumValCoords">—</dd></div><div><dt id="sumLabelCrop"></dt><dd id="sumValCrop">—</dd></div><div><dt id="sumLabelArea"></dt><dd id="sumValArea">—</dd></div><div><dt id="sumLabelIrrig"></dt><dd id="sumValIrrig">—</dd></div><div><dt id="sumLabelFieldType"></dt><dd id="sumValFieldType">—</dd></div><div><dt id="sumLabelSaline"></dt><dd id="sumValSaline">—</dd></div></dl>
       <div class="summary-footer"><p id="submitHint"></p><button id="btnSubmitAll" class="submit-button" onclick="submitFinalCalculation()"><span id="btnSubmitText">Рассчитать полив</span><span class="motion-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button></div>
     </section>

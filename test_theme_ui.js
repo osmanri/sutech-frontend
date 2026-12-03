@@ -60,7 +60,7 @@ async page => {
   if(next.focus[0]?.id!=='fieldAreaInput'||next.focus[0]?.options?.preventScroll!==true||next.scroll[0]?.options?.behavior!=='smooth')throw Error('Area validation jumps '+JSON.stringify(next));
   await page.evaluate(()=>{window.__focusCalls=[];window.__scrollCalls=[];document.querySelector('#fieldAreaInput').value='0.1';submitFinalCalculation();});
   next=await page.evaluate(()=>({focus:window.__focusCalls,scroll:window.__scrollCalls}));
-  if(next.focus[0]?.id!=='growthDay'||next.focus[0]?.options?.preventScroll!==true||next.scroll[0]?.options?.behavior!=='smooth')throw Error('Growth day validation jumps '+JSON.stringify(next));
+  if(next.focus[0]?.id!=='growthStageInitial'||next.focus[0]?.options?.preventScroll!==true||next.scroll[0]?.options?.behavior!=='smooth')throw Error('Growth stage validation jumps '+JSON.stringify(next));
   await page.emulateMedia({colorScheme:'light'});
   await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
   await page.emulateMedia({colorScheme:'dark'});

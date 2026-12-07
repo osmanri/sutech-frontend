@@ -6,16 +6,16 @@
    "crop": "cotton",
    "method": "drip",
    "n": 25,
-   "sutech_m3_ha": 11321,
-   "calendar_m3_ha": 15117,
-   "saving_pct": 24.83,
-   "ci_low": 23.05,
-   "ci_high": 26.63,
-   "worst_pct": 17.66,
-   "best_pct": 34.43,
+   "sutech_m3_ha": 10357,
+   "calendar_m3_ha": 15019,
+   "saving_pct": 30.73,
+   "ci_low": 29.0,
+   "ci_high": 32.46,
+   "worst_pct": 22.93,
+   "best_pct": 39.65,
    "seasons_less": 25,
    "sutech_stress_days": 0.0,
-   "plain_calendar_stress_days": 64.6
+   "plain_calendar_stress_days": 70.2
   },
   {
    "crop": "cotton",
@@ -36,16 +36,16 @@
    "crop": "corn",
    "method": "drip",
    "n": 25,
-   "sutech_m3_ha": 9039,
-   "calendar_m3_ha": 10709,
-   "saving_pct": 15.42,
-   "ci_low": 13.76,
-   "ci_high": 17.15,
-   "worst_pct": 8.81,
-   "best_pct": 25.45,
+   "sutech_m3_ha": 8517,
+   "calendar_m3_ha": 10651,
+   "saving_pct": 19.85,
+   "ci_low": 18.36,
+   "ci_high": 21.41,
+   "worst_pct": 13.84,
+   "best_pct": 28.7,
    "seasons_less": 25,
    "sutech_stress_days": 0.0,
-   "plain_calendar_stress_days": 39.4
+   "plain_calendar_stress_days": 44.5
   },
   {
    "crop": "corn",
@@ -68,37 +68,37 @@
    {
     "scenario": "perfect",
     "stress_days": 0.0,
-    "water_vs_calendar_pct": -24.8
+    "water_vs_calendar_pct": -30.7
    },
    {
     "scenario": "et0_error_30pct",
     "stress_days": 0.0,
-    "water_vs_calendar_pct": -21.3
+    "water_vs_calendar_pct": -27.5
    },
    {
     "scenario": "rain_never_forecast",
     "stress_days": 0.0,
-    "water_vs_calendar_pct": -23.4
+    "water_vs_calendar_pct": -29.3
    },
    {
     "scenario": "soil_entered_sand",
     "stress_days": 0.0,
-    "water_vs_calendar_pct": -24.8
+    "water_vs_calendar_pct": -30.7
    },
    {
     "scenario": "et0_bias_+20pct",
     "stress_days": 0.0,
-    "water_vs_calendar_pct": -9.6
+    "water_vs_calendar_pct": -16.6
    },
    {
     "scenario": "et0_bias_-20pct",
-    "stress_days": 72.8,
-    "water_vs_calendar_pct": -40.1
+    "stress_days": 61.3,
+    "water_vs_calendar_pct": -44.8
    },
    {
     "scenario": "et0_bias_-20pct_3level_check_7d",
     "stress_days": 0.0,
-    "water_vs_calendar_pct": -17.0
+    "water_vs_calendar_pct": -23.5
    }
   ],
   "furrow": [

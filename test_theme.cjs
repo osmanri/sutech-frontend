@@ -19,7 +19,7 @@ function setup({dark = false, host, legacyMedia = false, storage = new Map(), bl
   };
   if (host) window.Telegram = {WebApp: host};
   vm.runInNewContext(source, {window, document: {documentElement: root, querySelector: () => meta, addEventListener() {}}});
-  return {window, root, meta, events, change(dark) { media.matches = dark; mediaEvents.change(); }};
+  return {window, root, meta, events, change(dark) { media.matches = dark; mediaEvents.change?.(); }};
 }
 function telegram(version = 8) {
   const calls = [], listeners = [];
@@ -31,27 +31,28 @@ function telegram(version = 8) {
     setBottomBarColor: value => calls.push(['bottom', value])};
   return host;
 }
-test('device theme applies before paint and follows live changes', () => {
+test('the light theme applies before paint and ignores device theme changes', () => {
   for (const dark of [false, true]) {
     const app = setup({dark});
-    assert.equal(app.root.dataset.theme, dark ? 'dark' : 'light');
+    assert.equal(app.root.dataset.theme, 'light');
     app.change(!dark);
-    assert.equal(app.root.dataset.theme, dark ? 'light' : 'dark');
+    assert.equal(app.root.dataset.theme, 'light');
     assert.equal(app.root.style.colorScheme, app.root.dataset.theme);
-    assert.equal(app.meta.content, dark ? '#ffffff' : '#0e1712');
+    assert.equal(app.meta.content, '#ffffff');
   }
 });
-test('SDK default light outside Telegram does not override device dark mode', () => {
+test('outside Telegram the SDK does not change browser chrome', () => {
   const host = telegram(); host.initData = ''; host.colorScheme = 'light';
   const app = setup({dark: true, host});
-  assert.equal(app.root.dataset.theme, 'dark');
+  assert.equal(app.root.dataset.theme, 'light');
   assert.equal(host.calls.length, 0);
 });
-test('Telegram has priority over device, follows themeChanged and syncs chrome', () => {
+test('Telegram gets light chrome even when its own theme is dark', () => {
   const host = telegram(), app = setup({host});
-  assert.equal(app.root.dataset.theme, 'dark');
+  assert.equal(app.root.dataset.theme, 'light');
+  assert.deepEqual(host.calls, [['header','#ffffff'],['background','#ffffff'],['bottom','#ffffff']]);
   app.change(false);
-  assert.equal(app.root.dataset.theme, 'dark');
+  assert.equal(app.root.dataset.theme, 'light');
   host.colorScheme = 'light'; host.listeners[0].fn();
   assert.equal(app.root.dataset.theme, 'light');
   assert.deepEqual(host.calls.slice(-3), [['header','#ffffff'],['background','#ffffff'],['bottom','#ffffff']]);
@@ -60,39 +61,42 @@ test('late Telegram SDK connects and repeated connection registers one listener'
   const app = setup(), host = telegram();
   app.window.Telegram = {WebApp: host}; app.events['telegram-ready']();
   app.window.SuTheme.connectTelegram(host);
-  assert.equal(app.root.dataset.theme, 'dark');
+  assert.equal(app.root.dataset.theme, 'light');
   assert.equal(host.listeners.length, 1);
 });
-test('older clients use supported chrome calls and header keyword', () => {
+test('older clients only receive calls for custom colors they support', () => {
   const old = telegram(6.5); setup({host: old});
-  assert.deepEqual(old.calls, [['header','bg_color'],['background','#0e1712']]);
+  assert.deepEqual(old.calls, [['background','#ffffff']]);
   const oldest = telegram(6); setup({host: oldest});
   assert.equal(oldest.calls.length, 0);
 });
 test('one unsupported chrome setter cannot break page theme or remaining setters', () => {
   const host = telegram(); host.setHeaderColor = () => {throw new Error('unsupported');};
   const app = setup({host});
-  assert.equal(app.root.dataset.theme, 'dark');
-  assert.deepEqual(host.calls, [['background','#0e1712'],['bottom','#0e1712']]);
+  assert.equal(app.root.dataset.theme, 'light');
+  assert.deepEqual(host.calls, [['background','#ffffff'],['bottom','#ffffff']]);
 });
-test('legacy media listener and invalid Telegram scheme fall back to device', () => {
+test('unknown Telegram scheme still gets the light theme', () => {
   const host = telegram(); host.colorScheme = 'unknown';
   const app = setup({legacyMedia: true, host}); app.change(true);
-  assert.equal(app.root.dataset.theme, 'dark');
+  assert.equal(app.root.dataset.theme, 'light');
 });
 test('there is no manual override: a choice saved by an older version is ignored and removed', () => {
-  const storage = new Map([['sutech:theme:v1','light']]), app = setup({dark:true,storage});
-  assert.equal(app.root.dataset.theme, 'dark');
+  const storage = new Map([['sutech:theme:v1','dark']]), app = setup({dark:true,storage});
+  assert.equal(app.root.dataset.theme, 'light');
   assert.equal(storage.size, 0);
   assert.equal(app.window.SuTheme.setPreference, undefined);
   app.change(false);
   assert.equal(app.root.dataset.theme, 'light');
 });
-test('blocked storage does not break the device theme', () => {
+test('blocked storage does not break the light theme', () => {
   const blocked = setup({dark:true,blockedStorage:true});
-  assert.equal(blocked.root.dataset.theme, 'dark');
+  assert.equal(blocked.root.dataset.theme, 'light');
 });
-test('the page has no theme switch', () => {
-  const html = fs.readFileSync(`${__dirname}/index.html`, 'utf8');
-  assert.doesNotMatch(html, /themeToggle|data-theme-choice|theme-picker/);
+test('all pages declare a single light color scheme before any script runs', () => {
+  for (const page of ['index', 'about', 'demo', 'results', 'privacy']) {
+    const html = fs.readFileSync(`${__dirname}/${page}.html`, 'utf8');
+    assert.match(html, /<meta name="color-scheme" content="light"/);
+    assert.doesNotMatch(html, /themeToggle|data-theme-choice|theme-picker/);
+  }
 });

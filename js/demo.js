@@ -176,6 +176,10 @@ if (typeof document !== 'undefined') {
     $('out-day').textContent = `${input.day_of_growth} ${t.unit.d}`;
     $('out-et0').textContent = `${f(input.et0)} ${t.unit.mm}`;
     $('out-rain').textContent = `${f(input.rain)} ${t.unit.mm}`;
+    for (const k of ['day_of_growth', 'et0', 'rain']) {
+      const range = $(k), min = Number(range.min), max = Number(range.max);
+      range.style.setProperty('--range-fill', `${100 * (range.valueAsNumber - min) / (max - min)}%`);
+    }
     $('example-note').textContent = t.notes[selected];
     $('rain').disabled = selected !== 0;
     $('et0').disabled = selected === 2;

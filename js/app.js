@@ -215,7 +215,7 @@ const I18N = {
     btnSubmitText:      '💧 Рассчитать норму полива (FAO-56)',
     submitHint:        'Спутниковый анализ и расчёт по формуле FAO-56 Penman-Monteith',
     summaryStatusReady:'ГОТОВО К РАСЧЁТУ',
-    summaryStatusIncomplete:'ЗАПОЛНИТЕ ПАРАМЕТРЫ',
+    summaryNext:['Укажите место поля', 'Введите площадь', 'Выберите стадию или дату посадки', 'Проверьте параметры'],
 
     errNoGpsSupport:    'Ваш браузер не поддерживает геолокацию.',
     errGpsDenied:       'Доступ к GPS отклонён. Разрешите геолокацию или выберите поле на карте.',
@@ -332,7 +332,7 @@ const I18N = {
     btnSubmitText:      '💧 Суару нормасын есептеу',
     submitHint:        'Спутниктік талдау және FAO-56 Penman-Monteith формуласымен есептеу',
     summaryStatusReady:'ЕСЕПТЕУГЕ ДАЙЫН',
-    summaryStatusIncomplete:'ПАРАМЕТРЛЕРДІ ТОЛТЫРЫҢЫЗ',
+    summaryNext:['Алқап орнын көрсетіңіз', 'Ауданын енгізіңіз', 'Өсу кезеңін не егу күнін таңдаңыз', 'Параметрлерді тексеріңіз'],
 
     errNoGpsSupport:    'Құрылғыңыз немесе браузер геолокацияны қолдамайды.',
     errGpsDenied:       'GPS рұқсаты берілмеді. Геолокацияны қосыңыз немесе картадан алқапты таңдаңыз.',
@@ -461,7 +461,7 @@ I18N.en = {
   sumLabelIrrig: 'Technology:', sumLabelFieldType: 'Field type:', sumLabelSaline: 'Soil:',
   noCoordsYet: 'Select a field on the map or choose a region', btnSubmitText: 'Calculate irrigation',
   submitHint: 'Check the crop, area, soil and days since planting. The estimate will arrive in Telegram.',
-  summaryStatusReady: 'READY TO CALCULATE', summaryStatusIncomplete: 'COMPLETE THE INPUTS',
+  summaryStatusReady: 'READY TO CALCULATE', summaryNext: ['Set the field location', 'Enter the area', 'Choose a growth stage or planting date', 'Check the inputs'],
   errNoGpsSupport: 'Your browser does not support geolocation.',
   errGpsDenied: 'Location access was denied. Enable GPS or select the field on the map.',
   errGpsTimeout: 'GPS timed out. Try again or select the field on the map.',
@@ -1283,7 +1283,7 @@ function parseAreaInput(value) {
 }
 
 function setSoilType(soil) {
-  if (!['sand', 'loam', 'clay'].includes(soil)) return;
+  if (!['sand', 'loam', 'clay', 'unknown'].includes(soil)) return;
   const input = document.getElementById('soilType');
   if (input) input.value = soil;
   document.querySelectorAll('#soilChips .chip-btn').forEach(btn => {
@@ -1296,7 +1296,7 @@ function setSoilType(soil) {
 }
 
 function setMoistureCondition(cond) {
-  if (!['recent', 'normal', 'dry'].includes(cond)) return;
+  if (!['recent', 'normal', 'dry', 'unknown'].includes(cond)) return;
   const input = document.getElementById('moistureCondition');
   if (input) input.value = cond;
   document.querySelectorAll('#moistureChips .chip-btn').forEach(btn => {
@@ -1500,8 +1500,11 @@ function updateSummaryCard() {
   // Dynamic Ready Badge: 'ЕСЕПТЕУГЕ ДАЙЫН' / 'ГОТОВО К РАСЧЁТУ'
   const summaryStatusBadge = document.getElementById('summaryStatusBadge');
   if (summaryStatusBadge) {
-    const ready = state.latitude !== null && state.longitude !== null && state.area > 0 && state.area < 50000 && !!window.SuBalance?.complete();
-    summaryStatusBadge.textContent = ready ? t.summaryStatusReady : t.summaryStatusIncomplete;
+    const locationMissing = state.latitude === null || state.longitude === null;
+    const areaMissing = !(state.area > 0 && state.area < 50000);
+    const issue = window.SuBalance?.firstIssue ? window.SuBalance.firstIssue() : 'balanceBlock';
+    const ready = !locationMissing && !areaMissing && !issue;
+    summaryStatusBadge.textContent = ready ? t.summaryStatusReady : t.summaryNext[locationMissing ? 0 : areaMissing ? 1 : issue === 'growthDay' ? 2 : 3];
     summaryStatusBadge.className = 'text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full '
       + (ready ? 'bg-[#49642c]/10 text-[#1e4628]' : 'bg-slate-100 text-slate-600');
   }
@@ -1636,6 +1639,7 @@ function submitFinalCalculation() {
     ...balance,
     latitude:         Number(state.latitude.toFixed(6)),
     longitude:        Number(state.longitude.toFixed(6)),
+    location_source:  state.locationSource,
     crop:             currentCrop,
     area:             Number(currentArea),
     area_unit:        currentUnit,
@@ -1749,7 +1753,8 @@ function restoreSavedCalculation(draft) {
   mappedAreaM2 = Math.max(0, Number(draft.map?.areaM2) || 0);
   state.area = currentArea = window.currentArea = Number(payload.area);
   window.SuBalance?.restoreDraft(payload);
-  setSoilType(payload.soil_type);
+  setSoilType(payload.soil_estimated ? 'unknown' : payload.soil_type);
+  setMoistureCondition(payload.moisture_estimated ? 'unknown' : payload.moisture_condition);
   renderCoordinates();
   updateBlock1StatusPill();
   fieldLayers?.clearLayers();

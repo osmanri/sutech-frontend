@@ -22,17 +22,6 @@
   --forest-surface:radial-gradient(120% 80% at 30% -20%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),linear-gradient(180deg,#0b6a40 0%,#015133 55%,#00381f 100%);
   --active-ink:#00381f;
 }
-html[data-theme="dark"]{
-  --g-bg:#04150f;
-  --g-blob-a:rgba(113,192,42,.22);--g-blob-b:rgba(1,81,51,.55);--g-blob-c:rgba(149,212,46,.12);
-  --g-panel:linear-gradient(155deg,rgba(28,58,42,.66) 0%,rgba(10,32,22,.52) 100%);
-  --g-panel-border:rgba(185,224,122,.12);
-  --g-panel-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.25),0 24px 50px -20px rgba(0,0,0,.65);
-  --g-chip:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
-  --g-chip-border:rgba(185,224,122,.13);
-  --g-input:rgba(0,0,0,.22);
-  --leaf-relief:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 6px rgba(0,56,31,.25),0 10px 26px -8px rgba(113,192,42,.5);
-}
 
 /* ---------- Living background: slow drifting blobs in the logo colours ---------- */
 html{background:var(--g-bg)!important}
@@ -54,7 +43,6 @@ html body::after{
   background-image:radial-gradient(rgba(1,81,51,.07) 1px,transparent 1.2px);background-size:22px 22px;
   -webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%);
 }
-html[data-theme="dark"] body::after{background-image:radial-gradient(rgba(185,224,122,.06) 1px,transparent 1.2px)}
 @keyframes gDrift{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(3vmax,-2vmax,0) rotate(8deg)}100%{transform:translate3d(-2vmax,3vmax,0) rotate(-6deg)}}
 
 /* ---------- Glass surfaces ---------- */
@@ -68,7 +56,6 @@ html body :is(.map-panel,.settings-column section){border-radius:28px!important}
 html body .app-header{width:calc(100% - 20px);margin:10px auto 0;border-radius:22px!important;height:66px}
 html body .section-nav{border-radius:18px!important}
 html body .brand strong{font-family:Manrope,Inter,sans-serif;font-weight:800;color:var(--g-forest-700)}
-html[data-theme="dark"] body .brand strong{color:#f1f8ea}
 html body .brand-dot{color:var(--g-leaf-500)}
 html body .brand-logo img{filter:drop-shadow(0 4px 8px rgba(1,81,51,.25))}
 
@@ -133,9 +120,6 @@ html body :is(.crop-card,.irrig-card,#balanceBlock .chip-btn,.chip-btn,.settings
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,56,31,.04),0 6px 16px -10px rgba(0,56,31,.18)!important;
   transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s cubic-bezier(.22,1,.36,1),background .25s ease!important;
 }
-html[data-theme="dark"] body :is(.crop-card,.irrig-card,.chip-btn,.settings-column [data-field],.settings-column [data-saline],#unitBtn_sotka,#unitBtn_hectare,#block3 button[onclick^="setPresetArea"]){
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 18px -12px rgba(0,0,0,.7)!important;color:var(--ink)
-}
 @media(hover:hover){
   html body :is(.crop-card,.irrig-card,.chip-btn):hover{transform:translate3d(0,-2px,0)}
 }
@@ -152,7 +136,6 @@ html body :is(.language-switch,.basemap-switch,.segmented-toggle,#block3 .segmen
   background:rgba(1,81,51,.06)!important;border:1px solid rgba(255,255,255,.7)!important;
   box-shadow:inset 0 2px 5px rgba(0,56,31,.08),inset 0 -1px 0 rgba(255,255,255,.8)!important;border-radius:14px!important;
 }
-html[data-theme="dark"] body :is(.language-switch,.basemap-switch,.segmented-toggle,#block3 .segmented-toggle){background:rgba(0,0,0,.25)!important;border-color:rgba(185,224,122,.1)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)!important}
 html body :is(.language-switch__indicator,.segmented-toggle__indicator){border-radius:11px!important}
 html body .gps-button{background:var(--leaf-surface)!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:var(--leaf-relief)!important;border-radius:14px!important}
 

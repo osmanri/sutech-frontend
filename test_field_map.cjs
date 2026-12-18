@@ -105,6 +105,13 @@ assert.equal(elements.get('growthDay').value, '', 'A new farmer must not inherit
 elements.get('growthDay').value = '60';
 elements.get('moistureCondition').value = 'normal';
 run("window.SuBalance.init('cotton', 'open', 'ru')");
+assert.match(html, /<details id="growthStageHelp"[^>]*\bopen\b/);
+elements.get('soilType').value = 'unknown';
+elements.get('moistureCondition').value = 'unknown';
+const approximate = run('window.SuBalance.payload()');
+assert.deepEqual([approximate.soil_type, approximate.soil_estimated, approximate.moisture_condition, approximate.moisture_estimated], ['loam', true, 'normal', true]);
+elements.get('soilType').value = 'loam';
+elements.get('moistureCondition').value = 'normal';
 elements.get('growthDay').value = '';
 assert.equal(run('window.SuBalance.complete()'), false, 'A missing crop age must not count as a complete calculation');
 const weekAgo = new Date();
@@ -300,6 +307,7 @@ elements.get('customRoot').value = '0,8';
 near(run('window.SuBalance.payload().custom_root_depth'), .8);
 // Pump fields accept local decimals and reject a zero flow before submission.
 elements.get('powerPrice').value = '25,5';
+assert.ok(run('window.SuBalance.payload()'), 'A partial energy estimate must not block water volume');
 elements.get('pumpPower').value = '22,5';
 elements.get('pumpProductivity').value = '60,5';
 near(run('window.SuBalance.payload().pump_power_kw'), 22.5);

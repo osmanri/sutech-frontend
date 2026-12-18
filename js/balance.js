@@ -14,14 +14,14 @@ window.SuBalance = (() => {
     ru: {
       title:'Запас влаги', intro:'Решение по запасу воды у корней и суточному прогнозу Open-Meteo.',
       soil:'Тип почвы', choose:'Выберите', sand:'Песок', loam:'Суглинок', clay:'Глина',
-      day:'Дней от посадки', dayHint:'Укажите возраст культуры или выберите дату посева ниже.',
-      dateOption:'Знаю дату посева, но не число дней', dateLabel:'Дата посева или посадки',
-      soilHelp:'Как определить?', stageHelp:'Не знаю дату посадки', stageLabel:'Стадия роста',
+      day:'Дней от посадки',
+      dateOption:'Знаю дату или сколько дней прошло', dateLabel:'Дата посева или посадки',
+      soilHelp:'Как определить?', soilUnknown:'Не знаю', stageHelp:'Как сейчас выглядят растения?', stageLabel:'Стадия роста',
       stageHelpIntro:'Выберите стадию по виду растений. Возраст будет приблизительным, по календарю выбранной культуры.',
       estimateNote:'Оценка по стадии: около {day} дней. Можно заменить точным возрастом или датой посадки.',
       moisture:'Состояние почвы', chooseMoisture:'Выберите состояние',
-      moistureRecent:'Недавно полито / был дождь', moistureNormal:'Нормальная влажность', moistureDry:'Почва сухая',
-      moistureHint:'Проверьте почву в зоне корней: после обильного полива, умеренно влажная или сухая. По выбранному состоянию система оценит начальный запас воды.',
+      moistureRecent:'Влажная', moistureNormal:'Слегка влажная', moistureDry:'Рассыпается', moistureUnknown:'Ещё не проверял',
+      moistureHint:'Разотрите землю под поверхностью в двух-трёх местах. Если ещё не проверяли, бот покажет примерный диапазон полива.',
       daySuffix:'дн.', decreaseDay:'Уменьшить число дней', increaseDay:'Увеличить число дней',
       rice:'Для риса рассчитывается норма затопления чека (слой 10–15 см + фильтрация в грунт).',
       calendar:'Расширенные настройки', calendarHint:'Сроки стадий заполнены автоматически для выбранной культуры. При необходимости измените их под сорт и климат. Люцерна — первый цикл.',
@@ -39,14 +39,14 @@ window.SuBalance = (() => {
     kz: {
       title:'Ылғал қоры', intro:'Шешім тамырдағы су қоры мен Open-Meteo тәуліктік болжамына негізделеді.',
       soil:'Топырақ түрі', choose:'Таңдаңыз', sand:'Құм', loam:'Саздақ', clay:'Саз',
-      day:'Отырғызудан кейінгі күн', dayHint:'Дақыл жасын енгізіңіз немесе төменнен егу күнін таңдаңыз.',
-      dateOption:'Егу күнін білемін, бірақ күн санын білмеймін', dateLabel:'Егу немесе отырғызу күні',
-      soilHelp:'Қалай анықтауға болады?', stageHelp:'Отырғызу күнін білмеймін', stageLabel:'Өсу кезеңі',
+      day:'Отырғызудан кейінгі күн',
+      dateOption:'Егу күнін немесе өткен күн санын білемін', dateLabel:'Егу немесе отырғызу күні',
+      soilHelp:'Қалай анықтауға болады?', soilUnknown:'Білмеймін', stageHelp:'Өсімдіктер қазір қандай?', stageLabel:'Өсу кезеңі',
       stageHelpIntro:'Өсімдікке қарап кезеңді таңдаңыз. Жас таңдалған дақыл күнтізбесі бойынша шамамен есептеледі.',
       estimateNote:'Кезең бойынша баға: шамамен {day} күн. Нақты жаспен немесе отырғызу күнімен ауыстыруға болады.',
       moisture:'Топырақ күйі', chooseMoisture:'Топырақ күйін таңдаңыз',
-      moistureRecent:'Жақында суарылды / Жаңбыр', moistureNormal:'Қалыпты ылғалдылық', moistureDry:'Топырақ құрғақ',
-      moistureHint:'Тамыр аймағындағы топырақты тексеріңіз: мол суарылған, орташа ылғалды немесе құрғақ. Жүйе таңдалған күй бойынша бастапқы су қорын бағалайды.',
+      moistureRecent:'Ылғалды', moistureNormal:'Аздап ылғалды', moistureDry:'Үгітіледі', moistureUnknown:'Әлі тексермедім',
+      moistureHint:'Беткі қабат астындағы топырақты екі-үш жерден тексеріңіз. Тексермесеңіз, бот шамамен суару көлемінің аралығын көрсетеді.',
       daySuffix:'күн', decreaseDay:'Күн санын азайту', increaseDay:'Күн санын көбейту',
       rice:'Күрішке атызды басу нормасы есептеледі (10–15 см қабат + топыраққа сүзілу).',
       calendar:'Кеңейтілген баптаулар', calendarHint:'Кезең мерзімдері таңдалған дақылға автоматты толтырылды. Қажет болса, сорт пен климатқа сай өзгертіңіз. Жоңышқа — алғашқы цикл.',
@@ -64,15 +64,15 @@ window.SuBalance = (() => {
     en: {
       title:'Water reserve', intro:'A root-zone water balance decision based on the daily Open-Meteo forecast.',
       soil:'Soil type', choose:'Select', sand:'Sand', loam:'Loam', clay:'Clay',
-      day:'Days after planting', dayHint:'Enter the crop age or choose the planting date below.',
-      dateOption:'I know the planting date, not the day count', dateLabel:'Sowing or planting date',
-      soilHelp:'How do I identify it?', stageHelp:'I do not know the planting date', stageLabel:'Growth stage',
+      day:'Days after planting',
+      dateOption:'I know the planting date or days since planting', dateLabel:'Sowing or planting date',
+      soilHelp:'How do I identify it?', soilUnknown:'I don’t know', stageHelp:'What do the plants look like now?', stageLabel:'Growth stage',
       stageHelpIntro:'Choose a stage from the plants you see. Age will be estimated using this crop calendar.',
       estimateNote:'Stage-based estimate: about {day} days. You can replace it with the exact age or planting date.',
       daySuffix:'days', decreaseDay:'Decrease days', increaseDay:'Increase days',
       moisture:'Soil condition', chooseMoisture:'Select condition',
-      moistureRecent:'Recently irrigated / rain', moistureNormal:'Normal moisture', moistureDry:'Dry soil',
-      moistureHint:'Check soil in the root zone: thoroughly irrigated, moderately moist, or dry. The system estimates the initial water reserve from this choice.',
+      moistureRecent:'Wet', moistureNormal:'Slightly moist', moistureDry:'Crumbles easily', moistureUnknown:'Not checked yet',
+      moistureHint:'Check below the surface in two or three spots. If you haven’t checked yet, the bot can show an approximate watering range.',
       rice:'Rice uses a flooded-paddy requirement (10–15 cm water layer plus soil seepage).',
       calendar:'Advanced settings', calendarHint:'Stage lengths are filled automatically. Adjust them for the variety and local climate when needed. Alfalfa uses the first cycle.',
       initial:'Initial, days', development:'Development, days', middle:'Mid-season, days', late:'Late season, days',
@@ -160,23 +160,21 @@ window.SuBalance = (() => {
   }
   function collect() {
     const soil = el('soilType').value;
-    if (!['sand','loam','clay'].includes(soil)) error('soilType','soilError');
+    if (!['sand','loam','clay','unknown'].includes(soil)) error('soilType','soilError');
     const moisture = el('moistureCondition').value;
-    if (!['recent','normal','dry'].includes(moisture)) error('moistureCondition');
+    if (!['recent','normal','dry','unknown'].includes(moisture)) error('moistureCondition');
     const plantingDate = el('plantingDate').value;
-    const data = {balance_version:2, soil_type:soil,
-      day_of_growth:plantingDate ? daysSince(plantingDate) : read('growthDay',0,3650,true), moisture_condition:moisture,
+    const data = {balance_version:2, soil_type:soil === 'unknown' ? 'loam' : soil, soil_estimated:soil === 'unknown',
+      day_of_growth:plantingDate ? daysSince(plantingDate) : (crop === 'rice' ? read('growthDay',0,3650,true,true) ?? 0 : read('growthDay',0,3650,true)),
+      moisture_condition:moisture === 'unknown' ? 'normal' : moisture, moisture_estimated:moisture === 'unknown',
       power_price:read('powerPrice',0,10000,false,true),
       pump_power_kw:read('pumpPower',.000001,100000,false,true),
       pump_productivity_m3h:read('pumpProductivity',.000001,1000000,false,true)};
-    if (data.power_price !== null) {
-      if (data.pump_power_kw === null) error('pumpPower', 'pumpRequired');
-      if (data.pump_productivity_m3h === null) error('pumpProductivity', 'pumpRequired');
-    }
     if (calendars[crop]) {
       data.stage_days = stageIds.map(id => read(id,1,730,true));
       if (data.day_of_growth > data.stage_days.reduce((a,b) => a+b,0)) error(plantingDate ? 'plantingDate' : 'growthDay','season');
       if (estimatedStage && estimateCrop === crop) {
+        data.growth_estimated = true;
         data.growth_day_source = 'stage';
         data.growth_stage = estimatedStage;
       }
@@ -226,7 +224,8 @@ window.SuBalance = (() => {
     document.querySelectorAll('.balance-field-error').forEach(node => node.remove());
     el('balanceError').hidden = true;
     try { return collect(); } catch (err) {
-      const input = el(err.id);
+      const showStageChoices = err.id === 'growthDay' && err.message === 'required' && calendars[crop];
+      const input = el(showStageChoices ? 'growthStageInitial' : err.id);
       input?.setAttribute('aria-invalid','true');
       const details = input?.closest('details');
       if (details) details.open = true;
@@ -236,13 +235,13 @@ window.SuBalance = (() => {
       }
       const currentCopy = copy[lang] || copy.ru;
       const validationCopy = {
-        ru: {required:'Укажите значение.', numeric:'Введите число. Для дробей можно использовать запятую.', integer:'Введите целое число дней.', range:'Допустимо от {min} до {max}.', pumpRequired:'Для стоимости полива укажите характеристику своего насоса или очистите тариф — расчёт воды останется доступен.'},
-        kz: {required:'Мәнді енгізіңіз.', numeric:'Санды енгізіңіз. Бөлшек үшін үтірді қолдануға болады.', integer:'Күн санын бүтін санмен енгізіңіз.', range:'{min} және {max} аралығындағы мәнді енгізіңіз.', pumpRequired:'Суару құнын есептеу үшін сорғы сипаттамасын енгізіңіз немесе тарифті өшіріңіз — су есебі қолжетімді болады.'},
-        en: {required:'Enter a value.', numeric:'Enter a number. A decimal comma is also accepted.', integer:'Enter a whole number of days.', range:'Enter a value from {min} to {max}.', pumpRequired:'For irrigation cost, enter your pump specification or clear the tariff to calculate water only.'}
+        ru: {required:'Укажите значение.', numeric:'Введите число. Для дробей можно использовать запятую.', integer:'Введите целое число дней.', range:'Допустимо от {min} до {max}.'},
+        kz: {required:'Мәнді енгізіңіз.', numeric:'Санды енгізіңіз. Бөлшек үшін үтірді қолдануға болады.', integer:'Күн санын бүтін санмен енгізіңіз.', range:'{min} және {max} аралығындағы мәнді енгізіңіз.'},
+        en: {required:'Enter a value.', numeric:'Enter a number. A decimal comma is also accepted.', integer:'Enter a whole number of days.', range:'Enter a value from {min} to {max}.'}
       };
       const labels = {growthDay:'day', soilType:'soil', moistureCondition:'moisture', powerPrice:'price', pumpPower:'pumpPower', pumpProductivity:'pumpProductivity', customP:'customP', customRoot:'root', greenhouseEt0:'greenhouseEt0', waterEc:'waterEc', soilEc:'soilEc', stageInitial:'initial', stageDevelopment:'development', stageMiddle:'middle', stageLate:'late', plantingDate:'dateLabel'};
-      const label = currentCopy[labels[err.id]] || (err.id === 'customKc' ? 'Kc' : '');
-      const detail = (validationCopy[lang]?.[err.message] || currentCopy[err.message] || currentCopy.error)
+      const label = showStageChoices ? '' : currentCopy[labels[err.id]] || (err.id === 'customKc' ? 'Kc' : '');
+      const detail = (showStageChoices ? currentCopy.stageHelpIntro : validationCopy[lang]?.[err.message] || currentCopy[err.message] || currentCopy.error)
         .replace('{min}', err.min).replace('{max}', err.max);
       const errMsg = label ? `${label}: ${detail}` : detail;
       if (input && document.createElement) {
@@ -260,7 +259,8 @@ window.SuBalance = (() => {
       return null;
     }
   }
-  function complete() { try { collect(); return true; } catch (_) { return false; } }
+  function firstIssue() { try { collect(); return null; } catch (error) { return error.id ?? 'balanceBlock'; } }
+  function complete() { return !firstIssue(); }
   function init(c, f, l) {
     sync(c,f,l);
     const plantingDate = el('plantingDate');
@@ -304,5 +304,5 @@ window.SuBalance = (() => {
     if (el('plantingDate').value) el('plantingDateDetails').open = true;
     refreshGuidance();
   }
-  return {init, sync, payload, complete, estimateGrowthDay, restoreDraft};
+  return {init, sync, payload, complete, firstIssue, estimateGrowthDay, restoreDraft};
 })();

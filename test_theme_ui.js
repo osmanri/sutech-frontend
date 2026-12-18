@@ -9,7 +9,7 @@ async page => {
     for (const scheme of ['dark','light']) {
       await page.emulateMedia({colorScheme:scheme,reducedMotion:'reduce'});
       await page.goto(base+'?lang=ru&v=5.10.70');
-      await page.waitForFunction(expected=>document.documentElement.dataset.theme===expected,scheme);
+      await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
       await page.locator('[data-crop="tomato"]').click();
       for (const lang of ['kz','en','ru']) {
         await page.evaluate(lang=>setLanguage(lang),lang);
@@ -20,8 +20,7 @@ async page => {
             .map(selector=>{const s=getComputedStyle(document.querySelector(selector));return {selector,bg:s.backgroundColor,color:s.color,image:s.backgroundImage};})
         }));
         if(state.overflow)throw Error('Overflow '+width+' '+lang+' '+scheme);
-        if(state.theme!==scheme)throw Error('Wrong theme');
-        if(scheme==='dark'&&state.controls.some(x=>/rgb\((?:25[0-5]|24\d), (?:25[0-5]|24\d), (?:25[0-5]|24\d)\)/.test(x.bg+' '+x.image)))throw Error('White surface '+JSON.stringify(state));
+        if(state.theme!=='light')throw Error('Device preference overrode light theme');
       }
       await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
       await page.screenshot({path:`output/screenshots/theme-${scheme}-${width}.png`});
@@ -35,6 +34,7 @@ async page => {
   await page.goto(base+'?lang=ru&v=5.10.70');
   await page.evaluate(()=>{
     tg={initData:'theme-ui-test',platform:'tdesktop',HapticFeedback:{notificationOccurred(){},impactOccurred(){}}};
+    window.Telegram={WebApp:tg};
     window.__focusCalls=[];window.__scrollCalls=[];
     const focus=HTMLElement.prototype.focus,scroll=Element.prototype.scrollIntoView;
     HTMLElement.prototype.focus=function(options){window.__focusCalls.push({id:this.id,options});return focus.call(this,options);};
@@ -60,11 +60,11 @@ async page => {
   if(next.focus[0]?.id!=='fieldAreaInput'||next.focus[0]?.options?.preventScroll!==true||next.scroll[0]?.options?.behavior!=='smooth')throw Error('Area validation jumps '+JSON.stringify(next));
   await page.evaluate(()=>{window.__focusCalls=[];window.__scrollCalls=[];document.querySelector('#fieldAreaInput').value='0.1';submitFinalCalculation();});
   next=await page.evaluate(()=>({focus:window.__focusCalls,scroll:window.__scrollCalls}));
-  if(next.focus[0]?.id!=='growthDay'||next.focus[0]?.options?.preventScroll!==true||next.scroll[0]?.options?.behavior!=='smooth')throw Error('Growth day validation jumps '+JSON.stringify(next));
+  if(next.focus[0]?.id!=='growthStageInitial'||next.focus[0]?.options?.preventScroll!==true||next.scroll[0]?.options?.behavior!=='smooth')throw Error('Growth stage validation jumps '+JSON.stringify(next));
   await page.emulateMedia({colorScheme:'light'});
   await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
   await page.emulateMedia({colorScheme:'dark'});
-  await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+  await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
   if(errors.length)throw Error(JSON.stringify(errors));
-  return {results,validation:behavior,liveThemeSwitch:true,errors};
+  return {results,validation:behavior,lightThemeOnPreferenceChange:true,errors};
 }
